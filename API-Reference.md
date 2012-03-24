@@ -222,11 +222,11 @@ topTypes[0].key; // the top payment type (e.g., "tab")
 topTypes[0].value; // the count of payments of that type (e.g., 8)
 ```
 
-If there are fewer than *k* groups according to all of the tesseract's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (for example, those with a count of zero).
+If there are fewer than *k* groups according to all of the tesseract's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (those with zero selected records).
 
 <a name="group_all" href="#wiki-group_all">#</a> group.**all**()
 
-Returns the array of all groups, in ascending natural order by key. Like [top](#wiki-group_top), the returned objects contain `key` and `value` attributes. Unlike top, however, the returned array may contain empty groups, whose value is the return value from the group's reduce *initial* function. For example, to count payments by type:
+Returns the array of all groups, in ascending natural order by key. Like [top](#wiki-group_top), the returned objects contain `key` and `value` attributes. The returned array may also contain empty groups, whose value is the return value from the group's reduce *initial* function. For example, to count payments by type:
 
 ```js
 var types = paymentCountByType.all();

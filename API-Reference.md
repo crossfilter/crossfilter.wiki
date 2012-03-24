@@ -222,7 +222,7 @@ topTypes[0].key; // the top payment type (e.g., "tab")
 topTypes[0].value; // the count of payments of that type (e.g., 8)
 ```
 
-If there are fewer than *k* groups according to all of the tesseract's filters, then an array smaller than *k* will be returned.
+If there are fewer than *k* groups according to all of the tesseract's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (for example, those with a count of zero).
 
 <a name="group_all" href="#wiki-group_all">#</a> group.**all**()
 

@@ -1,17 +1,17 @@
 # API Reference
 
-Everything in Tesseract is scoped under the `tesseract` namespace, which is also the [constructor](#tesseract). Tesseract uses [semantic versioning](http://semver.org/). You can find the current version as `tesseract.version`, which is a string of the form "X.Y.Z", where *X* is the major version number, *Y* is the minor version number, and *Z* is the patch version number.
+Everything in Crossfilter is scoped under the `crossfilter` namespace, which is also the [constructor](#crossfilter). Crossfilter uses [semantic versioning](http://semver.org/). You can find the current version as `crossfilter.version`, which is a string of the form "X.Y.Z", where *X* is the major version number, *Y* is the minor version number, and *Z* is the patch version number.
 
-## Tesseract
+## Crossfilter
 
-A tesseract represents a multi-dimensional dataset.
+A crossfilter represents a multi-dimensional dataset.
 
-<a name="tesseract" href="#wiki-tesseract">#</a> **tesseract**([*records*])
+<a name="crossfilter" href="#wiki-crossfilter">#</a> **crossfilter**([*records*])
 
-Constructs a new tesseract. If *records* is specified, simultaneously [adds](#tesseract_add) the specified *records*. Records can be any array of JavaScript objects or primitives. For example, you might construct a small tesseract of payments like so:
+Constructs a new crossfilter. If *records* is specified, simultaneously [adds](#crossfilter_add) the specified *records*. Records can be any array of JavaScript objects or primitives. For example, you might construct a small crossfilter of payments like so:
 
 ```js
-var payments = tesseract([
+var payments = crossfilter([
   {date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"},
   {date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"},
   {date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"},
@@ -27,21 +27,21 @@ var payments = tesseract([
 ]);
 ```
 
-<a name="tesseract_add" href="#wiki-tesseract_add">#</a> tesseract.**add**(*records*)
+<a name="crossfilter_add" href="#wiki-crossfilter_add">#</a> crossfilter.**add**(*records*)
 
-Adds the specified records to this tesseract.
+Adds the specified records to this crossfilter.
 
-<a name="tesseract_size" href="#wiki-tesseract_size">#</a> tesseract.**size**()
+<a name="crossfilter_size" href="#wiki-crossfilter_size">#</a> crossfilter.**size**()
 
-Returns the number of records in the tesseract, independent of any filters. For example, if you only added a single batch of *records* to the Tesseract, this method would return *records.length*.
+Returns the number of records in the crossfilter, independent of any filters. For example, if you only added a single batch of *records* to the Crossfilter, this method would return *records.length*.
 
-<a name="tesseract_groupAll" href="#wiki-tesseract_groupAll">#</a> tesseract.**groupAll**()
+<a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.**groupAll**()
 
 A convenience function for grouping all records and reducing to a single value. See [groupAll](#wiki-dimension_groupAll) for details.  Note: unlike a dimension's groupAll, this grouping observes all current filters.
 
 ## Dimension
 
-<a name="dimension" href="#wiki-dimension">#</a> tesseract.**dimension**(*value*)
+<a name="dimension" href="#wiki-dimension">#</a> crossfilter.**dimension**(*value*)
 
 Constructs a new dimension using the specified *value* accessor function. The function must return naturally-ordered values, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date. For example, to create a dimension by payment total:
 
@@ -49,9 +49,9 @@ Constructs a new dimension using the specified *value* accessor function. The fu
 var paymentsByTotal = payments.dimension(function(d) { return d.total; });
 ```
 
-The value returned by a dimension's accessor function for a given record should be deterministic and never change for the existence of the tesseract. Performance note: internally, the values for a given dimension are cached. Therefore, if the dimension value is derived from other properties, it is not necessary to cache derived values outside of the tesseract. The *value* function is only called when records are added to the Tesseract.
+The value returned by a dimension's accessor function for a given record should be deterministic and never change for the existence of the crossfilter. Performance note: internally, the values for a given dimension are cached. Therefore, if the dimension value is derived from other properties, it is not necessary to cache derived values outside of the crossfilter. The *value* function is only called when records are added to the Crossfilter.
 
-Dimensions are bound to the tesseract once created. Creating more than 8 dimensions, and more than 16 dimensions, introduces additional overhead. More than 32 dimensions is not currently supported. Disposing of an existing dimension is also not yet supported, though it may be added in the future. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
+Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 dimensions, introduces additional overhead. More than 32 dimensions is not currently supported. Disposing of an existing dimension is also not yet supported, though it may be added in the future. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.**filter**(*value*)
 
@@ -97,7 +97,7 @@ paymentsByTotal.filterAll(); // selects all payments
 
 <a name="dimension_top" href="#wiki-dimension_top">#</a> dimension.**top**(*k*)
 
-Returns a new array containing the top *k* records, according to the natural order of this dimension. The returned array is sorted by descending natural order. This method intersects the tesseract's current filters, returning only records that satisfy every active filter (including this dimension's filter). For example, to retrieve the top 4 payments by total:
+Returns a new array containing the top *k* records, according to the natural order of this dimension. The returned array is sorted by descending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). For example, to retrieve the top 4 payments by total:
 
 ```js
 var topPayments = paymentsByTotal.top(4); // the top four payments, by total
@@ -106,7 +106,7 @@ topPayments[1]; // the second-biggest payment
 // etc.
 ```
 
-If there are fewer than *k* records selected according to all of the tesseract's filters, then an array smaller than *k* will be returned. For example, to retrieve all selected payments in descending order by total:
+If there are fewer than *k* records selected according to all of the crossfilter's filters, then an array smaller than *k* will be returned. For example, to retrieve all selected payments in descending order by total:
 
 ```js
 var allPayments = paymentsByTotal.top(Infinity);
@@ -124,7 +124,7 @@ var paymentGroupsByTotal = paymentsByTotal.group(function(total) { return Math.f
 
 By default, the group's reduce function will count the number of records per group. In addition, the groups will be ordered by count.
 
-Note: a grouping intersects the tesseract's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the tesseract of payments is filtered by type and total, then group by total only observes the filter by type.
+Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
 <a name="group_size" href="#wiki-group_size">#</a> group.**size**()
 
@@ -222,7 +222,7 @@ topTypes[0].key; // the top payment type (e.g., "tab")
 topTypes[0].value; // the count of payments of that type (e.g., 8)
 ```
 
-If there are fewer than *k* groups according to all of the tesseract's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (those with zero selected records).
+If there are fewer than *k* groups according to all of the crossfilter's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (those with zero selected records).
 
 <a name="group_all" href="#wiki-group_all">#</a> group.**all**()
 
@@ -240,7 +240,7 @@ This method is faster than top(Infinity) because the entire group array is retur
 
 A convenience function for grouping all records into a single group. The returned object is similar to a standard [grouping](#wiki-dimension_group), except it has no [top](#wiki-group_top) or [order](#wiki-group_order) methods. Instead, use [value](#wiki-groupAll_value) to retrieve the reduce value for all matching records.
 
-Note: a grouping intersects the tesseract's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the tesseract of payments is filtered by type and total, then groupAll by total only observes the filter by type.
+Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then groupAll by total only observes the filter by type.
 
 <a name="groupAll_reduce" href="#wiki-groupAll_reduce">#</a> groupAll.**reduce**(*add*, *remove*, *initial*)
 
@@ -252,18 +252,18 @@ Equivalent to [all()[0].value](#wiki-group_all).
 
 ## Extras
 
-Tesseract has a few extra goodies that you might find useful.
+Crossfilter has a few extra goodies that you might find useful.
 
-<a name="bisect" href="#wiki-bisect">#</a> tesseract.**bisect**
+<a name="bisect" href="#wiki-bisect">#</a> crossfilter.**bisect**
 
 The identity bisector; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="bisect_by" href="#wiki-bisect">#</a> tesseract.bisect.**by**(*value*)
+<a name="bisect_by" href="#wiki-bisect">#</a> crossfilter.bisect.**by**(*value*)
 
 Constructs a new bisector using the specified *value* accessor function, which must return a naturally-ordered value. For example, to bisect an array of objects by their property `foo`, say:
 
 ```js
-var bisectByFoo = tesseract.bisect.by(function(d) { return d.foo; });
+var bisectByFoo = crossfilter.bisect.by(function(d) { return d.foo; });
 ```
 
 The returned object is also the [bisect.right](#_bisect) function.
@@ -277,16 +277,16 @@ Similar to [bisectLeft](#bisect_left), but returns an insertion point which come
 
 Locate the insertion point for *value* in *array* to maintain sorted order. The arguments *lo* and *hi* specify a subset of the array which should be considered; to search the entire array, use 0 and *array*.length, respectively. If *value* is already present in *array*, the insertion point will be before (to the left of) any existing entries. The return value is suitable for use as the first argument to [[splice|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Array/splice]] assuming that *array* is already sorted. The returned insertion point i partitions the *array* into two halves so that all v < *value* for v in *array*.slice(*lo*, i) for the left side and all v >= *value* for v in *array*.slice(i, *hi*) for the right side.
 
-<a name="heap" href="#wiki-heap">#</a> tesseract.**heap**
+<a name="heap" href="#wiki-heap">#</a> crossfilter.**heap**
 
 The identity heap function; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="heap_by" href="#wiki-heap_by">#</a> tesseract.heap.**by**(*value*)
+<a name="heap_by" href="#wiki-heap_by">#</a> crossfilter.heap.**by**(*value*)
 
 Constructs a new heap function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a heap function for objects based on their property `foo`, say:
 
 ```js
-var heapByFoo = tesseract.heap.by(function(d) { return d.foo; });
+var heapByFoo = crossfilter.heap.by(function(d) { return d.foo; });
 ```
 
 The returned object is a [heap](#_heap) function.
@@ -299,16 +299,16 @@ Reorders the specified subset of the *array* into a [binary heap](http://en.wiki
 
 Sorts the subset of the specified *array*, which must be a binary heap, **in descending order**; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire heap, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="heapselect" href="#wiki-heapselect">#</a> tesseract.**heapselect**
+<a name="heapselect" href="#wiki-heapselect">#</a> crossfilter.**heapselect**
 
 The identity heapselect function; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="heapselect_by" href="#wiki-heapselect_by">#</a> tesseract.heapselect.**by**(*value*)
+<a name="heapselect_by" href="#wiki-heapselect_by">#</a> crossfilter.heapselect.**by**(*value*)
 
 Constructs a new heapselect function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a heapselect function for objects based on their property `foo`, say:
 
 ```js
-var heapselectByFoo = tesseract.heapselect.by(function(d) { return d.foo; });
+var heapselectByFoo = crossfilter.heapselect.by(function(d) { return d.foo; });
 ```
 
 The returned object is a [heapselect](#_heapselect) function.
@@ -317,7 +317,7 @@ The returned object is a [heapselect](#_heapselect) function.
 
 [Selects](http://en.wikipedia.org/wiki/Selection_algorithm) from the specified subset of the *array*, returning a new array containing the top *k* elements; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To select from the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="insertionsort" href="#wiki-insertionsort">#</a> tesseract.**insertionsort**
+<a name="insertionsort" href="#wiki-insertionsort">#</a> crossfilter.**insertionsort**
 
 The identity insertionsort function; suitable for numbers, dates, strings, and other naturally-comparable objects. Note: you probably want to use [quicksort](#wiki-quicksort) instead.
 
@@ -325,17 +325,17 @@ The identity insertionsort function; suitable for numbers, dates, strings, and o
 
 Sorts the specified subset of the *array* in-place, returning the *array*; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="insertionsort_by" href="#wiki-insertionsort_by">#</a> tesseract.insertionsort.**by**(*accessor*)
+<a name="insertionsort_by" href="#wiki-insertionsort_by">#</a> crossfilter.insertionsort.**by**(*accessor*)
 
 Constructs a new insertionsort function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a insertionsort function for objects based on their property `foo`, say:
 
 ```js
-var sortByFoo = tesseract.insertionsort.by(function(d) { return d.foo; });
+var sortByFoo = crossfilter.insertionsort.by(function(d) { return d.foo; });
 ```
 
 The returned object is an [insertionsort](#_insertionsort) function.
 
-<a name="quicksort" href="#wiki-quicksort">#</a> tesseract.**quicksort**
+<a name="quicksort" href="#wiki-quicksort">#</a> crossfilter.**quicksort**
 
 The identity quicksort function; suitable for numbers, dates, strings, and other naturally-comparable objects. This implementation uses Vladimir Yaroslavskiy’s dual-pivot quicksort algorithm, and switches to [insertionsort](#wiki-insertionsort) for small partitions.
 
@@ -343,17 +343,17 @@ The identity quicksort function; suitable for numbers, dates, strings, and other
 
 Sorts the specified subset of the *array* in-place, returning the *array*; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="quicksort_by" href="#wiki-quicksort_by">#</a> tesseract.quicksort.**by**(*accessor*)
+<a name="quicksort_by" href="#wiki-quicksort_by">#</a> crossfilter.quicksort.**by**(*accessor*)
 
 Constructs a new quicksort function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a quicksort function for objects based on their property `foo`, say:
 
 ```js
-var sortByFoo = tesseract.quicksort.by(function(d) { return d.foo; });
+var sortByFoo = crossfilter.quicksort.by(function(d) { return d.foo; });
 ```
 
 The returned object is an [quicksort](#_quicksort) function.
 
-<a name="permute" href="#wiki-permute">#</a> tesseract.**permute**(*array*, *index*)
+<a name="permute" href="#wiki-permute">#</a> crossfilter.**permute**(*array*, *index*)
 
 Returns a permutation of the specified *array* using the specified *index*. The returned array contains the corresponding element in *array* for each index in *index*, in order. For example, permute(["a", "b", "c"], [1, 2, 0])
 returns ["b", "c", "a"]. It is acceptable for the array and index to be different lengths, and for indexes to be duplicated or omitted.

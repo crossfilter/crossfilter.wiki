@@ -271,7 +271,7 @@ The returned object is also the [bisect.right](#_bisect) function.
 <a name="_bisect" href="#wiki-_bisect">#</a> **bisect**(*array*, *value*, *lo*, *hi*)<br>
 <a name="bisect_right" href="#wiki-bisect_right">#</a> bisect.**right**(*array*, *value*, *lo*, *hi*)
 
-Similar to [bisectLeft](#bisect_left), but returns an insertion point which comes after (to the right of) any existing entries of *value* in *array*. The returned insertion point i partitions the *array* into two halves so that all v <= *value* for v in *array*.slice(*lo*, i) for the left side and all v > *value* for v in *array*.slice(i, *hi*) for the right side.
+Similar to [bisect.left](#bisect_left), but returns an insertion point which comes after (to the right of) any existing entries of *value* in *array*. The returned insertion point i partitions the *array* into two halves so that all v <= *value* for v in *array*.slice(*lo*, i) for the left side and all v > *value* for v in *array*.slice(i, *hi*) for the right side.
 
 <a name="bisect_left" href="#wiki-bisect_left">#</a> bisect.**left**(*array*, *value*, *lo*, *hi*)
 

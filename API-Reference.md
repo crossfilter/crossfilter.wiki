@@ -351,7 +351,7 @@ Constructs a new quicksort function using the specified *value* accessor functio
 var sortByFoo = crossfilter.quicksort.by(function(d) { return d.foo; });
 ```
 
-The returned object is an [quicksort](#_quicksort) function.
+The returned object is a [quicksort](#_quicksort) function.
 
 <a name="permute" href="#wiki-permute">#</a> crossfilter.**permute**(*array*, *index*)
 

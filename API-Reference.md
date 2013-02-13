@@ -112,6 +112,17 @@ If there are fewer than *k* records selected according to all of the crossfilter
 var allPayments = paymentsByTotal.top(Infinity);
 ```
 
+<a name="dimension_bottom" href="#wiki-dimension_bottom">#</a> dimension.**bottom**(*k*)
+
+Returns a new array containing the bottom *k* records, according to the natural order of this dimension. The returned array is sorted by ascending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). For example, to retrieve the bottom 4 payments by total:
+
+```js
+var bottomPayments = paymentsByTotal.bottom(4); // the bottom four payments, by total
+bottomPayments[0]; // the smallest payment
+bottomPayments[1]; // the second-smallest payment
+// etc.
+```
+
 ## Group (Map-Reduce)
 
 <a name="dimension_group" href="#wiki-group">#</a> dimension.**group**([*groupValue*])

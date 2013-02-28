@@ -6,7 +6,7 @@ Everything in Crossfilter is scoped under the `crossfilter` namespace, which is 
 
 A crossfilter represents a multi-dimensional dataset.
 
-<a name="crossfilter" href="#wiki-crossfilter">#</a> **crossfilter**([*records*])
+<a name="crossfilter" href="#wiki-crossfilter">#</a> <b>crossfilter</b>([<i>records</i>])
 
 Constructs a new crossfilter. If *records* is specified, simultaneously [adds](#crossfilter_add) the specified *records*. Records can be any array of JavaScript objects or primitives. For example, you might construct a small crossfilter of payments like so:
 
@@ -27,21 +27,21 @@ var payments = crossfilter([
 ]);
 ```
 
-<a name="crossfilter_add" href="#wiki-crossfilter_add">#</a> crossfilter.**add**(*records*)
+<a name="crossfilter_add" href="#wiki-crossfilter_add">#</a> crossfilter.<b>add</b>(<i>records</i>)
 
 Adds the specified records to this crossfilter.
 
-<a name="crossfilter_size" href="#wiki-crossfilter_size">#</a> crossfilter.**size**()
+<a name="crossfilter_size" href="#wiki-crossfilter_size">#</a> crossfilter.<b>size</b>()
 
 Returns the number of records in the crossfilter, independent of any filters. For example, if you only added a single batch of *records* to the Crossfilter, this method would return *records.length*.
 
-<a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.**groupAll**()
+<a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 
 A convenience function for grouping all records and reducing to a single value. See [groupAll](#wiki-dimension_groupAll) for details.  Note: unlike a dimension's groupAll, this grouping observes all current filters.
 
 ## Dimension
 
-<a name="dimension" href="#wiki-dimension">#</a> crossfilter.**dimension**(*value*)
+<a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i>)
 
 Constructs a new dimension using the specified *value* accessor function. The function must return naturally-ordered values, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date. For example, to create a dimension by payment total:
 
@@ -53,7 +53,7 @@ The value returned by a dimension's accessor function for a given record should 
 
 Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 dimensions, introduces additional overhead. More than 32 dimensions is not currently supported. Disposing of an existing dimension is also not yet supported, though it may be added in the future. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
 
-<a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.**filter**(*value*)
+<a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 
 Filters records such that this dimension's value matches *value*, and returns this dimension. The specified *value* may be null, in which case this method is equivalent to [filterAll](#wiki-dimension_filterAll); or, *value* may be an array, in which case this method is equivalent to [filterRange](#wiki-dimension_filterRange); otherwise, this method is equivalent to [filterExact](#wiki-dimension_filterExact). For example:
 
@@ -65,7 +65,7 @@ paymentsByTotal.filter(null); // selects all payments
 
 Calling filter replaces the existing filter for this dimension, if any.
 
-<a name="dimension_filterExact" href="#wiki-dimension_filterExact">#</a> dimension.**filterExact**(*value*)
+<a name="dimension_filterExact" href="#wiki-dimension_filterExact">#</a> dimension.<b>filterExact</b>(<i>value</i>)
 
 Filters records such that this dimension's value equals *value*, and returns this dimension. For example:
 
@@ -77,7 +77,7 @@ Note that exact comparisons are performed using the ordering operators (`<`, `<=
 
 Calling filterExact replaces the existing filter on this dimension, if any.
 
-<a name="dimension_filterRange" href="#wiki-dimension_filterRange">#</a> dimension.**filterRange**(*range*)
+<a name="dimension_filterRange" href="#wiki-dimension_filterRange">#</a> dimension.<b>filterRange</b>(<i>range</i>)
 
 Filters records such that this dimension's value is greater than or equal to *range[0]*, and less than *range[1]*, returning this dimension. For example:
 
@@ -87,7 +87,7 @@ paymentsByTotal.filterRange([100, 200]); // selects payments whose total is betw
 
 Calling filterRange replaces the existing filter on this dimension, if any.
 
-<a name="dimension_filterAll" href="#wiki-dimension_filterAll">#</a> dimension.**filterAll**()
+<a name="dimension_filterAll" href="#wiki-dimension_filterAll">#</a> dimension.<b>filterAll</b>()
 
 Clears any filters on this dimension, selecting all records and returning this dimension. For example:
 
@@ -95,7 +95,7 @@ Clears any filters on this dimension, selecting all records and returning this d
 paymentsByTotal.filterAll(); // selects all payments
 ```
 
-<a name="dimension_top" href="#wiki-dimension_top">#</a> dimension.**top**(*k*)
+<a name="dimension_top" href="#wiki-dimension_top">#</a> dimension.<b>top</b>(<i>k</i>)
 
 Returns a new array containing the top *k* records, according to the natural order of this dimension. The returned array is sorted by descending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). For example, to retrieve the top 4 payments by total:
 
@@ -112,7 +112,7 @@ If there are fewer than *k* records selected according to all of the crossfilter
 var allPayments = paymentsByTotal.top(Infinity);
 ```
 
-<a name="dimension_bottom" href="#wiki-dimension_bottom">#</a> dimension.**bottom**(*k*)
+<a name="dimension_bottom" href="#wiki-dimension_bottom">#</a> dimension.<b>bottom</b>(<i>k</i>)
 
 Returns a new array containing the bottom *k* records, according to the natural order of this dimension. The returned array is sorted by ascending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). For example, to retrieve the bottom 4 payments by total:
 
@@ -125,7 +125,7 @@ bottomPayments[1]; // the second-smallest payment
 
 ## Group (Map-Reduce)
 
-<a name="dimension_group" href="#wiki-group">#</a> dimension.**group**([*groupValue*])
+<a name="dimension_group" href="#wiki-group">#</a> dimension.<b>group</b>([<i>groupValue</i>])
 
 Constructs a new grouping for the given dimension, according to the specified *groupValue* function, which takes a dimension value as input and returns the corresponding rounded value. The *groupValue* function is optional; if not specified, it defaults to the identity function. Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function! For example, to count payments by dollar amount:
 
@@ -137,11 +137,11 @@ By default, the group's reduce function will count the number of records per gro
 
 Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
-<a name="group_size" href="#wiki-group_size">#</a> group.**size**()
+<a name="group_size" href="#wiki-group_size">#</a> group.<b>size</b>()
 
 Returns the number of distinct values in the group, independent of any filters; the cardinality.
 
-<a name="group_reduce" href="#wiki-group_reduce">#</a> group.**reduce**(*add*, *remove*, *initial*)
+<a name="group_reduce" href="#wiki-group_reduce">#</a> group.<b>reduce</b>(<i>add</i>, <i>remove</i>, <i>initial</i>)
 
 Specifies the reduce functions for this grouping, and returns this grouping. The default behavior, reduce by count, is implemented as follows:
 
@@ -173,11 +173,11 @@ function reduceRemove(p, v) {
 
 The *remove* function is needed in addition to *add* because the group reduces are updated incrementally as records are filtered; in some cases, it is necessary to remove records from a previously-computed group reduction. 
 
-<a name="group_reduceCount" href="#wiki-group_reduceCount">#</a> group.**reduceCount**()
+<a name="group_reduceCount" href="#wiki-group_reduceCount">#</a> group.<b>reduceCount</b>()
 
 A convenience method for setting the reduce functions to count records; returns this group.
 
-<a name="group_reduceSum" href="#wiki-group_reduceSum">#</a> group.**reduceSum**(*value*)
+<a name="group_reduceSum" href="#wiki-group_reduceSum">#</a> group.<b>reduceSum</b>(<i>value</i>)
 
 A convenience method for setting the reduce functions to sum records using the specified *value* accessor function; returns this group. For example, to group payments by type and sum by total:
 
@@ -189,7 +189,7 @@ topTypes[0].key; // the top payment type (e.g., "tab")
 topTypes[0].value; // the payment volume for that type (e.g., 900)
 ```
 
-<a name="group_order" href="#wiki-group_order">#</a> group.**order**(*orderValue*)
+<a name="group_order" href="#wiki-group_order">#</a> group.<b>order</b>(<i>orderValue</i>)
 
 Specifies the order value for computing the [top-K](#wiki-group_top) groups. The default order is the identity function, which assumes that the reduction values are naturally-ordered (such as simple counts or sums). For example, to reduce both the count and sum simultaneously, and to order by sum:
 
@@ -217,11 +217,11 @@ function orderValue(p) {
 
 This technique can likewise be used to compute the number of unique values in each group, by storing a map from value to count within each group's reduction, and removing the value from the map when the count reaches zero.
 
-<a name="group_orderNatural" href="#wiki-group_orderNatural">#</a> group.**orderNatural**()
+<a name="group_orderNatural" href="#wiki-group_orderNatural">#</a> group.<b>orderNatural</b>()
 
 A convenience method for using natural order for reduce values. Returns this grouping.
 
-<a name="group_top" href="#wiki-group_top">#</a> group.**top**(*k*)
+<a name="group_top" href="#wiki-group_top">#</a> group.<b>top</b>(<i>k</i>)
 
 Returns a new array containing the top *k* groups, according to the [group order](#wiki-group_order) of the associated reduce value. The returned array is in descending order by reduce value. For example, to retrieve the top payment type by count:
 
@@ -235,7 +235,7 @@ topTypes[0].value; // the count of payments of that type (e.g., 8)
 
 If there are fewer than *k* groups according to all of the crossfilter's filters, then an array smaller than *k* will be returned. If there are fewer than *k* non-empty groups, this method may also return empty groups (those with zero selected records).
 
-<a name="group_all" href="#wiki-group_all">#</a> group.**all**()
+<a name="group_all" href="#wiki-group_all">#</a> group.<b>all</b>()
 
 Returns the array of all groups, in ascending natural order by key. Like [top](#wiki-group_top), the returned objects contain `key` and `value` attributes. The returned array may also contain empty groups, whose value is the return value from the group's reduce *initial* function. For example, to count payments by type:
 
@@ -247,17 +247,17 @@ This method is faster than top(Infinity) because the entire group array is retur
 
 ## Group All (Reduce)
 
-<a name="dimension_groupAll" href="#wiki-dimension_groupAll">#</a> dimension.**groupAll**()
+<a name="dimension_groupAll" href="#wiki-dimension_groupAll">#</a> dimension.<b>groupAll</b>()
 
 A convenience function for grouping all records into a single group. The returned object is similar to a standard [grouping](#wiki-dimension_group), except it has no [top](#wiki-group_top) or [order](#wiki-group_order) methods. Instead, use [value](#wiki-groupAll_value) to retrieve the reduce value for all matching records.
 
 Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then groupAll by total only observes the filter by type.
 
-<a name="groupAll_reduce" href="#wiki-groupAll_reduce">#</a> groupAll.**reduce**(*add*, *remove*, *initial*)
+<a name="groupAll_reduce" href="#wiki-groupAll_reduce">#</a> groupAll.<b>reduce</b>(<i>add</i>, <i>remove</i>, <i>initial</i>)
 
 Equivalent to [reduce](#wiki-group_reduce).
 
-<a name="groupAll_value" href="#wiki-groupAll_value">#</a> groupAll.**value**()
+<a name="groupAll_value" href="#wiki-groupAll_value">#</a> groupAll.<b>value</b>()
 
 Equivalent to [all()[0].value](#wiki-group_all).
 
@@ -265,11 +265,11 @@ Equivalent to [all()[0].value](#wiki-group_all).
 
 Crossfilter has a few extra goodies that you might find useful.
 
-<a name="bisect" href="#wiki-bisect">#</a> crossfilter.**bisect**
+<a name="bisect" href="#wiki-bisect">#</a> crossfilter.<b>bisect</b>
 
 The identity bisector; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="bisect_by" href="#wiki-bisect">#</a> crossfilter.bisect.**by**(*value*)
+<a name="bisect_by" href="#wiki-bisect">#</a> crossfilter.bisect.<b>by</b>(<i>value</i>)
 
 Constructs a new bisector using the specified *value* accessor function, which must return a naturally-ordered value. For example, to bisect an array of objects by their property `foo`, say:
 
@@ -279,20 +279,20 @@ var bisectByFoo = crossfilter.bisect.by(function(d) { return d.foo; });
 
 The returned object is also the [bisect.right](#_bisect) function.
 
-<a name="_bisect" href="#wiki-_bisect">#</a> **bisect**(*array*, *value*, *lo*, *hi*)<br>
-<a name="bisect_right" href="#wiki-bisect_right">#</a> bisect.**right**(*array*, *value*, *lo*, *hi*)
+<a name="_bisect" href="#wiki-_bisect">#</a> <b>bisect</b>(<i>array</i>, <i>value</i>, <i>lo</i>, <i>hi</i>)<br>
+<a name="bisect_right" href="#wiki-bisect_right">#</a> bisect.<b>right</b>(<i>array</i>, <i>value</i>, <i>lo</i>, <i>hi</i>)
 
 Similar to [bisect.left](#bisect_left), but returns an insertion point which comes after (to the right of) any existing entries of *value* in *array*. The returned insertion point i partitions the *array* into two halves so that all v <= *value* for v in *array*.slice(*lo*, i) for the left side and all v > *value* for v in *array*.slice(i, *hi*) for the right side.
 
-<a name="bisect_left" href="#wiki-bisect_left">#</a> bisect.**left**(*array*, *value*, *lo*, *hi*)
+<a name="bisect_left" href="#wiki-bisect_left">#</a> bisect.<b>left</b>(<i>array</i>, <i>value</i>, <i>lo</i>, <i>hi</i>)
 
 Locate the insertion point for *value* in *array* to maintain sorted order. The arguments *lo* and *hi* specify a subset of the array which should be considered; to search the entire array, use 0 and *array*.length, respectively. If *value* is already present in *array*, the insertion point will be before (to the left of) any existing entries. The return value is suitable for use as the first argument to [[splice|https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Array/splice]] assuming that *array* is already sorted. The returned insertion point i partitions the *array* into two halves so that all v < *value* for v in *array*.slice(*lo*, i) for the left side and all v >= *value* for v in *array*.slice(i, *hi*) for the right side.
 
-<a name="heap" href="#wiki-heap">#</a> crossfilter.**heap**
+<a name="heap" href="#wiki-heap">#</a> crossfilter.<b>heap</b>
 
 The identity heap function; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="heap_by" href="#wiki-heap_by">#</a> crossfilter.heap.**by**(*value*)
+<a name="heap_by" href="#wiki-heap_by">#</a> crossfilter.heap.<b>by</b>(<i>value</i>)
 
 Constructs a new heap function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a heap function for objects based on their property `foo`, say:
 
@@ -302,19 +302,19 @@ var heapByFoo = crossfilter.heap.by(function(d) { return d.foo; });
 
 The returned object is a [heap](#_heap) function.
 
-<a name="_heap" href="#wiki-_heap">#</a> **heap**(*array*, *lo*, *hi*)
+<a name="_heap" href="#wiki-_heap">#</a> <b>heap</b>(<i>array</i>, <i>lo</i>, <i>hi</i>)
 
 Reorders the specified subset of the *array* into a [binary heap](http://en.wikipedia.org/wiki/Binary_heap); the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To convert the entire array into a heap, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="heap_sort" href="#wiki-heap_sort">#</a> heap.**sort**(*array*, *lo*, *hi*)
+<a name="heap_sort" href="#wiki-heap_sort">#</a> heap.<b>sort</b>(<i>array</i>, <i>lo</i>, <i>hi</i>)
 
 Sorts the subset of the specified *array*, which must be a binary heap, **in descending order**; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire heap, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="heapselect" href="#wiki-heapselect">#</a> crossfilter.**heapselect**
+<a name="heapselect" href="#wiki-heapselect">#</a> crossfilter.<b>heapselect</b>
 
 The identity heapselect function; suitable for numbers, dates, strings, and other naturally-comparable objects.
 
-<a name="heapselect_by" href="#wiki-heapselect_by">#</a> crossfilter.heapselect.**by**(*value*)
+<a name="heapselect_by" href="#wiki-heapselect_by">#</a> crossfilter.heapselect.<b>by</b>(<i>value</i>)
 
 Constructs a new heapselect function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a heapselect function for objects based on their property `foo`, say:
 
@@ -324,19 +324,19 @@ var heapselectByFoo = crossfilter.heapselect.by(function(d) { return d.foo; });
 
 The returned object is a [heapselect](#_heapselect) function.
 
-<a name="_heapselect" href="#wiki-_heapselect">#</a> **heapselect**(*array*, *lo*, *hi*, *k*)
+<a name="_heapselect" href="#wiki-_heapselect">#</a> <b>heapselect</b>(<i>array</i>, <i>lo</i>, <i>hi</i>, <i>k</i>)
 
 [Selects](http://en.wikipedia.org/wiki/Selection_algorithm) from the specified subset of the *array*, returning a new array containing the top *k* elements; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To select from the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="insertionsort" href="#wiki-insertionsort">#</a> crossfilter.**insertionsort**
+<a name="insertionsort" href="#wiki-insertionsort">#</a> crossfilter.<b>insertionsort</b>
 
 The identity insertionsort function; suitable for numbers, dates, strings, and other naturally-comparable objects. Note: you probably want to use [quicksort](#wiki-quicksort) instead.
 
-<a name="_insertionsort" href="#wiki-_insertionsort">#</a> **insertionsort**(*array*, *lo*, *hi*)
+<a name="_insertionsort" href="#wiki-_insertionsort">#</a> <b>insertionsort</b>(<i>array</i>, <i>lo</i>, <i>hi</i>)
 
 Sorts the specified subset of the *array* in-place, returning the *array*; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="insertionsort_by" href="#wiki-insertionsort_by">#</a> crossfilter.insertionsort.**by**(*accessor*)
+<a name="insertionsort_by" href="#wiki-insertionsort_by">#</a> crossfilter.insertionsort.<b>by</b>(<i>accessor</i>)
 
 Constructs a new insertionsort function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a insertionsort function for objects based on their property `foo`, say:
 
@@ -346,15 +346,15 @@ var sortByFoo = crossfilter.insertionsort.by(function(d) { return d.foo; });
 
 The returned object is an [insertionsort](#_insertionsort) function.
 
-<a name="quicksort" href="#wiki-quicksort">#</a> crossfilter.**quicksort**
+<a name="quicksort" href="#wiki-quicksort">#</a> crossfilter.<b>quicksort</b>
 
 The identity quicksort function; suitable for numbers, dates, strings, and other naturally-comparable objects. This implementation uses Vladimir Yaroslavskiy’s dual-pivot quicksort algorithm, and switches to [insertionsort](#wiki-insertionsort) for small partitions.
 
-<a name="_quicksort" href="#wiki-_quicksort">#</a> **quicksort**(*array*, *lo*, *hi*)
+<a name="_quicksort" href="#wiki-_quicksort">#</a> <b>quicksort</b>(<i>array</i>, <i>lo</i>, <i>hi</i>)
 
 Sorts the specified subset of the *array* in-place, returning the *array*; the lower bound *lo* is an inclusive index, and the upper bound *hi* is an exclusive index. To sort the entire array, specify a *lo* of 0 and a *hi* of *array*.length.
 
-<a name="quicksort_by" href="#wiki-quicksort_by">#</a> crossfilter.quicksort.**by**(*accessor*)
+<a name="quicksort_by" href="#wiki-quicksort_by">#</a> crossfilter.quicksort.<b>by</b>(<i>accessor</i>)
 
 Constructs a new quicksort function using the specified *value* accessor function, which must return a naturally-ordered value. For example, to create a quicksort function for objects based on their property `foo`, say:
 
@@ -364,7 +364,7 @@ var sortByFoo = crossfilter.quicksort.by(function(d) { return d.foo; });
 
 The returned object is a [quicksort](#_quicksort) function.
 
-<a name="permute" href="#wiki-permute">#</a> crossfilter.**permute**(*array*, *index*)
+<a name="permute" href="#wiki-permute">#</a> crossfilter.<b>permute</b>(<i>array</i>, <i>index</i>)
 
 Returns a permutation of the specified *array* using the specified *index*. The returned array contains the corresponding element in *array* for each index in *index*, in order. For example, permute(["a", "b", "c"], [1, 2, 0])
 returns ["b", "c", "a"]. It is acceptable for the array and index to be different lengths, and for indexes to be duplicated or omitted.

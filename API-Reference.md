@@ -55,11 +55,12 @@ Dimensions are bound to the crossfilter once created. Creating more than 8 dimen
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 
-Filters records such that this dimension's value matches *value*, and returns this dimension. The specified *value* may be null, in which case this method is equivalent to [filterAll](#wiki-dimension_filterAll); or, *value* may be an array, in which case this method is equivalent to [filterRange](#wiki-dimension_filterRange); otherwise, this method is equivalent to [filterExact](#wiki-dimension_filterExact). For example:
+Filters records such that this dimension's value matches *value*, and returns this dimension. The specified *value* may be null, in which case this method is equivalent to [filterAll](#wiki-dimension_filterAll); or, *value* may be an array, in which case this method is equivalent to [filterRange](#wiki-dimension_filterRange); or, *value* may be a function, in which case this method is equivalent to [filterFunction](#wiki-dimension_filterFunction); otherwise, this method is equivalent to [filterExact](#wiki-dimension_filterExact). For example:
 
 ```js
 paymentsByTotal.filter([100, 200]); // selects payments whose total is between 100 and 200
 paymentsByTotal.filter(120); // selects payments whose total equals 120
+paymentsByTotal.filter(function(d) { return d % 2; }); // selects payments whose total is odd
 paymentsByTotal.filter(null); // selects all payments
 ```
 
@@ -86,6 +87,21 @@ paymentsByTotal.filterRange([100, 200]); // selects payments whose total is betw
 ```
 
 Calling filterRange replaces the existing filter on this dimension, if any.
+
+<a name="dimension_filterFunction" href="#wiki-dimension_filterFunction">#</a> dimension.<b>filterFunction</b>(<i>function</i>)
+
+Filters records such that the specified *function* returns truthy when called with this dimension's value, and returns this dimension. For example:
+
+```js
+paymentsByTotal.filterFunction(function(d) { return d % 2; }); // selects payments whose total is odd
+```
+
+This can be used to implement a UNION filter, e.g.
+
+```js
+// Selects payments whose total is between 0 and 10 or 20 and 30:
+paymentsByTotal.filterFunction(function(d) { return 0 <= d && d < 10 || 20 <= d && d < 30; });
+```
 
 <a name="dimension_filterAll" href="#wiki-dimension_filterAll">#</a> dimension.<b>filterAll</b>()
 
@@ -122,6 +138,10 @@ bottomPayments[0]; // the smallest payment
 bottomPayments[1]; // the second-smallest payment
 // etc.
 ```
+
+<a name="dimension_remove" href="#wiki-dimension_remove">#</a> dimension.<b>remove</b>()
+
+Removes this dimension (and its groups) from its crossfilter. This frees up space for other dimensions to be added to this crossfilter.
 
 ## Group (Map-Reduce)
 
@@ -244,6 +264,10 @@ var types = paymentCountByType.all();
 ```
 
 This method is faster than top(Infinity) because the entire group array is returned as-is rather than selecting into a new array and sorting. Do not modify the returned array!
+
+<a name="group_remove" href="#wiki-group_remove">#</a> group.<b>remove</b>()
+
+Removes this group from its dimension. This group will no longer update when new filters are applied to the crossfilter, and it may be garbage collected if there are no other references to it remaining.
 
 ## Group All (Reduce)
 

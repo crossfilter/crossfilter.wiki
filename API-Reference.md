@@ -43,7 +43,11 @@ A convenience function for grouping all records and reducing to a single value. 
 
 <a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i>)
 
-Constructs a new dimension using the specified *value* accessor function. The function must return naturally-ordered values, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date. For example, to create a dimension by payment total:
+Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
+
+In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
+
+For example, to create a dimension by payment total:
 
 ```js
 var paymentsByTotal = payments.dimension(function(d) { return d.total; });

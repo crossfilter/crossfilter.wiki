@@ -2,9 +2,9 @@ Patch versions always include various bug fixes; see the full compare for detail
 
 ## 1.2.0 - April 10, 2013
 
-* Add [dimension.remove()](API-Reference#wiki-dimension_remove).
-* Add [group.remove()](API-Reference#wiki-group_remove).
-* Add [dimension.filterFunction(…)](API-Reference#wiki-dimension_filterFunction).
+* Add [dimension.remove()](API-Reference#wiki-dimension_remove) for removing a dimension.
+* Add [group.remove()](API-Reference#wiki-group_remove) for removing a group.
+* Add [dimension.filterFunction(…)](API-Reference#wiki-dimension_filterFunction) for filtering by arbitrary functions.
 
 ## 1.1.0 - September 16, 2012
 

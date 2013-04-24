@@ -237,6 +237,10 @@ function reduceInitial() {
 function orderValue(p) {
   return p.total;
 }
+
+var topTotals = paymentVolumeByType.reduce(reduceAdd, reduceRemove, reduceInitial).order(orderValue).top(2);
+topTypes[0].key;   // payment type with highest total (e.g., "tab")
+topTypes[0].value; // reduced value for that type (e.g., {count:8, total:920})
 ```
 
 This technique can likewise be used to compute the number of unique values in each group, by storing a map from value to count within each group's reduction, and removing the value from the map when the count reaches zero.

@@ -149,7 +149,7 @@ Removes this dimension (and its groups) from its crossfilter. This frees up spac
 
 ## Group (Map-Reduce)
 
-<a name="wiki-group" href="#wiki-group">#</a> dimension.<b>group</b>([<i>groupValue</i>])
+<a name="dimension_group" href="#wiki-dimension_group">#</a> dimension.<b>group</b>([<i>groupValue</i>])
 
 Constructs a new grouping for the given dimension, according to the specified *groupValue* function, which takes a dimension value as input and returns the corresponding rounded value. The *groupValue* function is optional; if not specified, it defaults to the identity function. Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function! For example, to count payments by dollar amount:
 

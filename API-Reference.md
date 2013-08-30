@@ -31,6 +31,10 @@ var payments = crossfilter([
 
 Adds the specified records to this crossfilter.
 
+<a name="crossfilter_remove" href="#wiki-crossfilter_remove">#</a> crossfilter.<b>remove</b>()
+
+Removes all records that match the current filters from this crossfilter.
+
 <a name="crossfilter_size" href="#wiki-crossfilter_size">#</a> crossfilter.<b>size</b>()
 
 Returns the number of records in the crossfilter, independent of any filters. For example, if you only added a single batch of *records* to the Crossfilter, this method would return *records.length*.
@@ -55,7 +59,7 @@ var paymentsByTotal = payments.dimension(function(d) { return d.total; });
 
 The value returned by a dimension's accessor function for a given record should be deterministic and never change for the existence of the crossfilter. Performance note: internally, the values for a given dimension are cached. Therefore, if the dimension value is derived from other properties, it is not necessary to cache derived values outside of the crossfilter. The *value* function is only called when records are added to the Crossfilter.
 
-Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 dimensions, introduces additional overhead. More than 32 dimensions at once is not currently supported, but dimensions may be disposed of using [dimension.remove](#wiki-dimension_remove) to make room for new dimensions. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
+Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 dimensions, introduces additional overhead. More than 32 dimensions at once is not currently supported, but dimensions may be disposed of using [dimension.dispose](#wiki-dimension_dispose) to make room for new dimensions. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 
@@ -143,7 +147,7 @@ bottomPayments[1]; // the second-smallest payment
 // etc.
 ```
 
-<a name="dimension_remove" href="#wiki-dimension_remove">#</a> dimension.<b>remove</b>()
+<a name="dimension_dispose" href="#wiki-dimension_dispose">#</a> dimension.<b>dispose</b>()
 
 Removes this dimension (and its groups) from its crossfilter. This frees up space for other dimensions to be added to this crossfilter.
 
@@ -273,7 +277,7 @@ var types = paymentCountByType.all();
 
 This method is faster than top(Infinity) because the entire group array is returned as-is rather than selecting into a new array and sorting. Do not modify the returned array!
 
-<a name="group_remove" href="#wiki-group_remove">#</a> group.<b>remove</b>()
+<a name="group_dispose" href="#wiki-group_dispose">#</a> group.<b>dispose</b>()
 
 Removes this group from its dimension. This group will no longer update when new filters are applied to the crossfilter, and it may be garbage collected if there are no other references to it remaining.
 

@@ -199,7 +199,7 @@ function reduceRemove(p, v) {
 }
 ```
 
-The *remove* function is needed in addition to *add* because the group reduces are updated incrementally as records are filtered; in some cases, it is necessary to remove records from a previously-computed group reduction. 
+The *remove* function is needed in addition to *add* because the group reduces are updated incrementally as records are filtered; in some cases, it is necessary to remove records from a previously-computed group reduction. To work with many different attributes, you can [build your add and remove functions in a Javascript closure](https://github.com/square/crossfilter/issues/102#issuecomment-31570749).
 
 <a name="group_reduceCount" href="#wiki-group_reduceCount">#</a> group.<b>reduceCount</b>()
 

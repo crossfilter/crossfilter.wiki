@@ -4,7 +4,7 @@ Since most interactions only involve a single dimension, and then only small adj
 
 ## Resources
 
-* [Introduction](http://square.github.com/crossfilter/)
+* [Introduction](http://crossfilter.github.com/crossfilter/)
 * [API Reference](/crossfilter/crossfilter/wiki/API-Reference)
 * [Release Notes](/crossfilter/crossfilter/releases)
 * [Support on Stack Overflow](http://stackoverflow.com/questions/tagged/crossfilter)

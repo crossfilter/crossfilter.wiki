@@ -4,13 +4,14 @@ Since most interactions only involve a single dimension, and then only small adj
 
 ## Resources
 
-* [Introduction](http://square.github.com/crossfilter/)
-* [API Reference](/square/crossfilter/wiki/API-Reference)
-* [Release Notes](/square/crossfilter/releases)
-* [Support](http://stackoverflow.com/questions/tagged/crossfilter)
+* [Introduction](http://crossfilter.github.com/crossfilter/)
+* [API Reference](/crossfilter/crossfilter/wiki/API-Reference)
+* [Release Notes](/crossfilter/crossfilter/releases)
+* [Support on Stack Overflow](http://stackoverflow.com/questions/tagged/crossfilter)
+* [Crossfilter users group](https://groups.google.com/forum/#!forum/crossfilter)
 
-## Contributing
+## Contributing To Crossfilter
 
-Want to add support for a new backend or visualization? We'd love for you to participate in the development of Crossfilter. Before we can accept your pull request, please sign our [Individual Contributor License Agreement][1]. It's a short form that covers our bases and makes sure you're eligible to contribute. Thank you!
+If you want to contribute to Crossfilter, please submit a PR with your changes. The PR should contain tests (but not build artifacts).
 
-  [1]: https://spreadsheets.google.com/spreadsheet/viewform?formkey=dDViT2xzUHAwRkI3X3k5Z0lQM091OGc6MQ&ndplr=1
+This is a community-maintained fork of [square/crossfilter](https://github.com/square/crossfilter) and you don't need to sign a contributor agreement.

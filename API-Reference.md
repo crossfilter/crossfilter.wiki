@@ -39,6 +39,10 @@ Removes all records that match the current filters from this crossfilter.
 
 Returns the number of records in the crossfilter, independent of any filters. For example, if you only added a single batch of *records* to the Crossfilter, this method would return *records.length*.
 
+<a name="crossfilter_all" href="#wiki-crossfilter_all">#</a> crossfilter.<b>all</b>()
+
+Returns all of the raw records in the crossfilter, independent of any filters.
+
 <a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 
 A convenience function for grouping all records and reducing to a single value. See [groupAll](#wiki-dimension_groupAll) for details.  Note: unlike a dimension's groupAll, this grouping observes all current filters.

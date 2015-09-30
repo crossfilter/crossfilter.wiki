@@ -178,11 +178,11 @@ Returns the number of distinct values in the group, independent of any filters; 
 Specifies the reduce functions for this grouping, and returns this grouping. The default behavior, reduce by count, is implemented as follows:
 
 ```js
-function reduceAdd(p, v) {
+function reduceAdd(p, v, nf) {
   return p + 1;
 }
 
-function reduceRemove(p, v) {
+function reduceRemove(p, v, nf) {
   return p - 1;
 }
 
@@ -205,6 +205,8 @@ function reduceRemove(p, v) {
 
 The *remove* function is needed in addition to *add* because the group reduces are updated incrementally as records are filtered; in some cases, it is necessary to remove records from a previously-computed group reduction. To work with many different attributes, you can [build your add and remove functions in a Javascript closure](https://github.com/square/crossfilter/issues/102#issuecomment-31570749).
 
+The `nf` ("not filter") parameter to the `reduceAdd` and `reduceRemove` functions provides information about data lifecycle. It evaluates to `true` if the record is being added or removed because of `crossfilter.add` or `crossfilter.remove` operations (i.e it is being permanently added or removed) and to `false` if the record is being added or removed from the group because of a filter. Records are guaranteed to pass through the reduceAdd function on `crossfilter.add`, even if they are outside the current filter. In this case the record is added with `nf = true` and then removed with `nf = false`. This allows groups to reliably track 'unfiltered' values for comparison purposes (e.g. display both the filtered and unfiltered values of the group), or even to implement their own group-specific filtering independent of any existing filters (e.g. the sum of ages of all people except those named "Bob"). This parameter is in place as of Crossfilter version 2.0 (including alpha.03 and later releases).
+
 <a name="group_reduceCount" href="#wiki-group_reduceCount">#</a> group.<b>reduceCount</b>()
 
 A convenience method for setting the reduce functions to count records; returns this group.
@@ -226,13 +228,13 @@ topTypes[0].value; // the payment volume for that type (e.g., 900)
 Specifies the order value for computing the [top-K](#wiki-group_top) groups. The default order is the identity function, which assumes that the reduction values are naturally-ordered (such as simple counts or sums). For example, to reduce both the count and sum simultaneously, and to order by sum:
 
 ```js
-function reduceAdd(p, v) {
+function reduceAdd(p, v, nf) {
   ++p.count;
   p.total += v.total;
   return p;
 }
 
-function reduceRemove(p, v) {
+function reduceRemove(p, v, nf) {
   --p.count;
   p.total -= v.total;
   return p;

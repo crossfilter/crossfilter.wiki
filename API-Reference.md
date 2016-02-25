@@ -51,7 +51,7 @@ A convenience function for grouping all records and reducing to a single value. 
 
 <a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i> [, <i>iterable</i>])
 
-Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. Array like values containing supported values are also supported via passing `true` as an optional `iterable` parameter (for more information see [Iterable Dimensions](#iterable-dimensions). This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
+Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. Array like values containing supported values are also supported via passing `true` as an optional `iterable` parameter (for more information see [Iterable Dimensions](#wiki-dimension_iterable). This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 
@@ -65,7 +65,7 @@ The value returned by a dimension's accessor function for a given record should 
 
 Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 or 32 dimensions, introduces additional overhead. But dimensions may be disposed of using [dimension.dispose](#wiki-dimension_dispose) to make room for new dimensions. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
 
-<a name="dimension_iterable" href="#wiki-dimension_iterable">#</a> Iterable Dimensions
+<a name="dimension_iterable" href="#wiki-dimension_iterable">#</a> <b>Iterable Dimensions</b>
 
 Iterable dimensions are unique in that the value returned by the dimension's accessor must be an array of values that (similar to above) must be able to be ordered naturally. When using an iterable dimension, the values contained in the array create an `n:1` index as opposed to the standard `1:1` relationship.  In this fashion, each iterable item in the array is treated as a standard accessor value.  A standard use case for this is created `tags` for records and grouping/reducing on the unique tags in the array. In the example below, a dimension on the productIDs that were purchased with each records is created
 

@@ -12,18 +12,18 @@ Constructs a new crossfilter. If *records* is specified, simultaneously [adds](#
 
 ```js
 var payments = crossfilter([
-  {date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"},
-  {date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"},
-  {date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"},
-  {date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash"},
-  {date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"},
-  {date: "2011-11-14T17:25:45Z", quantity: 2, total: 200, tip: 0, type: "cash"},
-  {date: "2011-11-14T17:29:52Z", quantity: 1, total: 200, tip: 100, type: "visa"}
+  {date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab", productIDs:["001"]},
+  {date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab", productIDs:["001", "005"]},
+  {date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa", productIDs:["004" ,"005"]},
+  {date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["001", "002"]},
+  {date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["005"]},
+  {date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["001", "004" ,"005"]},
+  {date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash", productIDs:["001", "002", "003", "004" ,"005"]},
+  {date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["001"]},
+  {date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["004" ,"005"]},
+  {date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab", productIDs:["001", "002", "004" ,"005"]},
+  {date: "2011-11-14T17:25:45Z", quantity: 2, total: 200, tip: 0, type: "cash", productIDs:["002"]},
+  {date: "2011-11-14T17:29:52Z", quantity: 1, total: 200, tip: 100, type: "visa", productIDs:["004"]}
 ]);
 ```
 
@@ -49,9 +49,9 @@ A convenience function for grouping all records and reducing to a single value. 
 
 ## Dimension
 
-<a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i>)
+<a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i> [, <i>iterable</i>])
 
-Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
+Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. Array like values containing supported values are also supported via passing `true` as an optional `iterable` parameter (for more information see [Iterable Dimensions](#iterable-dimensions). This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 
@@ -64,6 +64,26 @@ var paymentsByTotal = payments.dimension(function(d) { return d.total; });
 The value returned by a dimension's accessor function for a given record should be deterministic and never change for the existence of the crossfilter. Performance note: internally, the values for a given dimension are cached. Therefore, if the dimension value is derived from other properties, it is not necessary to cache derived values outside of the crossfilter. The *value* function is only called when records are added to the Crossfilter.
 
 Dimensions are bound to the crossfilter once created. Creating more than 8 dimensions, and more than 16 or 32 dimensions, introduces additional overhead. But dimensions may be disposed of using [dimension.dispose](#wiki-dimension_dispose) to make room for new dimensions. Dimensions are stateful, recording the associated dimension-specific filters, if any. Initially, no filters are applied to the dimension: all records are selected. Since creating dimensions is expensive, you should be careful to keep a reference to whatever dimensions you create.
+
+<a name="dimension_iterable" href="#wiki-dimension_iterable">#</a> Iterable Dimensions
+
+Iterable dimensions are unique in that the value returned by the dimension's accessor must be an array of values that (similar to above) must be able to be ordered naturally. When using an iterable dimension, the values contained in the array create an `n:1` index as opposed to the standard `1:1` relationship.  In this fashion, each iterable item in the array is treated as a standard accessor value.  A standard use case for this is created `tags` for records and grouping/reducing on the unique tags in the array. In the example below, a dimension on the productIDs that were purchased with each records is created
+
+Example: 
+
+```js
+var paymentsByProductID = payments.dimension(function(d) { return d.productIDs; }, true);
+```
+
+It is extremely important to note that do to the many-to-one nature of an iterable dimension, all methods pertaining to that dimension will return and utilize individual records multiple times.
+
+Example: 
+
+```js
+paymentsByTotal.top(Infinity).length === 12
+paymentsByProductID.top(Infinity).length === 25
+```
+
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 

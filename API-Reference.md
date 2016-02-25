@@ -73,6 +73,15 @@ Example:
 
 ```js
 var paymentsByProductID = payments.dimension(function(d) { return d.productIDs; }, true);
+
+// Filter to all transactions involving a particular product
+paymentsByProductID.filter("004");
+
+// Group by product and sum total quantity. Group keys are product IDs.
+var quantityGroupByProduct = paymentsByProductID.group().reduceSum(function(d) { return d.quantity; });
+
+quantityGroupByProduct.top(1)
+// { key: "001", value: 13 }
 ```
 
 It is extremely important to note that due to the many-to-one relationships created when using array accessors, all methods pertaining to that dimension will return and utilize individual records multiple times.
@@ -83,7 +92,6 @@ Example:
 paymentsByTotal.top(Infinity).length === 12
 paymentsByProductID.top(Infinity).length === 25
 ```
-
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 

@@ -67,7 +67,7 @@ Dimensions are bound to the crossfilter once created. Creating more than 8 dimen
 
 <a name="dimension_iterable" href="#wiki-dimension_iterable">#</a> <b>Iterable Dimensions</b>
 
-Iterable dimensions are unique in that the value returned by the dimension's accessor must be an array of values that (similar to above) must be able to be ordered naturally. When using an iterable dimension, the values contained in the array create an `n:1` index as opposed to the standard `1:1` relationship.  In this fashion, each iterable item in the array is treated as a standard accessor value.  A standard use case for this is created `tags` for records and grouping/reducing on the unique tags in the array. In the example below, a dimension on the productIDs that were purchased with each records is created
+Iterable dimensions are unique in that the value returned by the dimension's accessor must be an array of values that (similar to above) must be able to be ordered naturally. When using an iterable dimension, the values contained in the array create an `n:1` index as opposed to the standard `1:1` relationship.  In this fashion, each iterable item in the array is treated as a standard accessor value.  A standard use case is tagging records with attributes and grouping/reducing on the unique tags in an array. In the example below, a dimension of `productIDs` is created for each product purchased in each record.
 
 Example: 
 
@@ -75,7 +75,7 @@ Example:
 var paymentsByProductID = payments.dimension(function(d) { return d.productIDs; }, true);
 ```
 
-It is extremely important to note that do to the many-to-one nature of an iterable dimension, all methods pertaining to that dimension will return and utilize individual records multiple times.
+It is extremely important to note that due to the many-to-one relationships created in an iterable dimension, all methods pertaining to that dimension will return and utilize individual records multiple times.
 
 Example: 
 

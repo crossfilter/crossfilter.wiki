@@ -1,1 +1,1 @@
-Moved to <https://github.com/square/crossfilter/releases>.
+Moved to <https://github.com/crossfilter/crossfilter/releases>.

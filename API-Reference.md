@@ -179,6 +179,10 @@ bottomPayments[1]; // the second-smallest payment
 // etc.
 ```
 
+<a name="dimension_accessor" href="#wiki-dimension_accessor">#</a> dimension.<b>accessor</b>(<i>record</i>)
+
+Applies the dimension accessor (the <i>value</i> from crossfilter.<b>dimension</b>(<i>value</i>)) to <i>record</i> and returns the result.
+
 <a name="dimension_dispose" href="#wiki-dimension_dispose">#</a> dimension.<b>dispose</b>()
 
 Removes this dimension (and its groups) from its crossfilter. This frees up space for other dimensions to be added to this crossfilter.

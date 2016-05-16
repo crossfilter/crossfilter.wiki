@@ -12,6 +12,8 @@ Since most interactions only involve a single dimension, and then only small adj
 
 ## Contributing To Crossfilter
 
-If you want to contribute to Crossfilter, please submit a PR with your changes. The PR should contain tests (but not build artifacts).
+If you want to contribute to Crossfilter, please submit a pull request (PR) with your changes. The PR should contain tests (but not build artifacts).
+
+If you are looking for a way to contribute, check out the [help wanted](https://github.com/crossfilter/crossfilter/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) and [documentation](https://github.com/crossfilter/crossfilter/labels/documentation) issues.
 
 This is a community-maintained fork of [square/crossfilter](https://github.com/square/crossfilter) and you don't need to sign a contributor agreement.

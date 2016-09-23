@@ -41,7 +41,7 @@ Returns the number of records in the crossfilter, independent of any filters. Fo
 
 <a name="crossfilter_all" href="#wiki-crossfilter_all">#</a> crossfilter.<b>all</b>()
 
-Returns all of the raw records in the crossfilter, independent of any filters.
+Returns all of the raw records in the crossfilter, independent of any filters. Added in version 1.4.
 
 <a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 

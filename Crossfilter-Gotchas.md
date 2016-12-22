@@ -1,12 +1,26 @@
 # Crossfilter Gotchas
 
-Work in Progress - come back soon!
-
 This wiki expands on some of the precise but very terse definitions in the [API Reference](API-Reference). The goal is to provide more context, explanation, and examples for those definitions.
 
-This wiki may not be as precise as the API Reference. If there are any contradictions, the API Reference is probably correct! It has been studied and discussed for many years, whereas this wiki is a new effort to gather explanations given in user groups and Stack Overflow.
+If there are any contradictions between this page and the API Reference, the API Reference is probably correct! It has been studied and discussed for many years, whereas this wiki is a new effort to gather explanations given in user groups and Stack Overflow.
 
 ### Natural ordering of dimension and group values
+
+[crossfilter.dimension](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension) specifies:
+
+> **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators.
+
+In particular, this means that your dimension and group value functions must never return `NaN`, `undefined`, or `null`. 
+
+ * All comparison operators return false for `NaN`, so it is impossible to sort
+ * `undefined` will coerce to `NaN` if it is compared to a number, and will also return false whenever compared with a string
+ * `null` does actually compare correctly with numbers (it coerces to zero), but it returns false whenever compared with a string
+
+You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparision, they will also become `NaN` (unless they contain valid representations of numbers.
+
+Likewise, you must not mix array and number values. Array keys are coerced to strings. You probably don't want to mix array and string values either, but at least the behavior is well-defined.
+
+The defined behavior makes sense, but the gotcha is that crossfilter will not tell you if your data has problems. It would be extremely inefficient to check for bad values with every comparison. So instead, you will just see weird results that don't make sense. Or you'll even get a stack overflow! [Maximum call stack size exceeded](https://github.com/square/crossfilter/issues/27).
 
 ### Consistent dimension and group value functions
 
@@ -14,13 +28,16 @@ The [API documentation for dimension.group()](https://github.com/crossfilter/cro
 
 > Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function!
 
-Let's see why that is, and what kinds of group value functions are forbidden.
-
-Inside, crossfilter will create an index with all rows of data ordered by the dimension value function...
+This means that if you were to sort all the records by the group value function, you should get the same result as if you sorted them by the dimension value function.
 
 Examples:
 
- * [SO: Strange behaviour for crossfilter function](http://stackoverflow.com/questions/39455989/strange-behaviour-for-crossfilter-group-function)
+ * If your dimension key is dates, you can't use `d.getMonth()` as your group key, at least not if your data spans more than one year. This would result in disjoint segments of the dimension-sorted index mapping to a single group bin.
+
+ * The group key function can't reverse the order of the dimension group key. [SO: Strange behaviour for crossfilter function](http://stackoverflow.com/questions/39455989/strange-behaviour-for-crossfilter-group-function)
+
+Internally, crossfilter will create an index in each dimension ordering all rows of data ordered by the dimension value function. When constructing the group or adding new data, crossfilter will iterate through the rows in dimension order, adding a contiguous segment of rows to the current bin. If the rows that belong in a bin are not contiguous, not all of them will get added. If the ordering for the group key is not the same as the dimension key, it won't find the correct segments.
+
 
 ### A group does not observe its dimension's filters
 

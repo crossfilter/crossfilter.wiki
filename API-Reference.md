@@ -55,6 +55,8 @@ Constructs a new dimension using the specified *value* accessor function. **The 
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 
+:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#natural-ordering-of-dimension-and-group-values) for more details.
+
 For example, to create a dimension by payment total:
 
 ```js
@@ -120,7 +122,11 @@ Calling filterExact replaces the existing filter on this dimension, if any.
 
 <a name="dimension_filterRange" href="#wiki-dimension_filterRange">#</a> dimension.<b>filterRange</b>(<i>range</i>)
 
-Filters records such that this dimension's value is greater than or equal to *range[0]*, and less than *range[1]*, returning this dimension. For example:
+Filters records such that this dimension's value is greater than or equal to *range[0]*, and less than *range[1]*, returning this dimension. 
+
+:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#filterrange-does-not-include-the-top-point) for more details.
+
+For example:
 
 ```js
 paymentsByTotal.filterRange([100, 200]); // selects payments whose total is between 100 and 200
@@ -191,7 +197,11 @@ Removes this dimension (and its groups) from its crossfilter. This frees up spac
 
 <a name="dimension_group" href="#wiki-dimension_group">#</a> dimension.<b>group</b>([<i>groupValue</i>])
 
-Constructs a new grouping for the given dimension, according to the specified *groupValue* function, which takes a dimension value as input and returns the corresponding rounded value. The *groupValue* function is optional; if not specified, it defaults to the identity function. Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function! For example, to count payments by dollar amount:
+Constructs a new grouping for the given dimension, according to the specified *groupValue* function, which takes a dimension value as input and returns the corresponding rounded value. The *groupValue* function is optional; if not specified, it defaults to the identity function. Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function! 
+
+:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#consistent-dimension-and-group-value-functions) for more details.
+
+For example, to count payments by dollar amount:
 
 ```js
 var paymentGroupsByTotal = paymentsByTotal.group(function(total) { return Math.floor(total / 100); });
@@ -200,6 +210,8 @@ var paymentGroupsByTotal = paymentsByTotal.group(function(total) { return Math.f
 By default, the group's reduce function will count the number of records per group. In addition, the groups will be ordered by count.
 
 Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
+
+:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#a-group-does-not-observe-its-dimensions-filters) for more details.
 
 <a name="group_size" href="#wiki-group_size">#</a> group.<b>size</b>()
 

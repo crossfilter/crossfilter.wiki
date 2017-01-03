@@ -69,14 +69,18 @@ Dimensions are bound to the crossfilter once created. Creating more than 8 dimen
 
 <a name="dimension_with_arrays" href="#wiki-dimension_with_arrays">#</a> <b>Dimensions with Arrays</b>
 
-Dimensions now support arrays (which is spectacular!). Simply set the optional `isArray` parameter after the dimension accessor. The value returned by the dimension's accessor must be an array of values that (similar to above) must be able to be ordered naturally. When using arrays as an accessor, the values contained in the array create an `n:1` index as opposed to the standard `1:1` relationship.  In this fashion, each item in the array is treated as it's own accessor value.  A standard use case is tagging records with attributes and grouping/reducing on the unique tags in an array. In the example below, a dimension of `productIDs` is created for each product purchased in each record.
+Dimensions now support arrays for keys, to support scenarios where a row is associated with multiple keys. Supply `true` for the optional `isArray` parameter of the dimension constructor to enable this feature. 
+
+The value returned by the dimension's accessor must be an array of values that can be ordered naturally (as ordinary dimension keys are). Each item in the array is treated as its own accessor value. This causes the row to be indexed by each of the keys.  A standard use case is tagging records with attributes and grouping/reducing on the tags. 
+
+In the example below, a dimension of `productIDs` is created for each product purchased in each record.
 
 Example: 
 
 ```js
 var paymentsByProductID = payments.dimension(function(d) { return d.productIDs; }, true);
 
-// Filter to all transactions involving a particular product
+// Filter to all transactions purchasing a particular product
 paymentsByProductID.filter("004");
 
 // Group by product and sum total quantity. Group keys are product IDs.

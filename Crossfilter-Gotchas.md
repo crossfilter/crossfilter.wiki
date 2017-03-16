@@ -16,7 +16,7 @@ In particular, this means that your dimension and group value functions must nev
  * `undefined` will coerce to `NaN` if it is compared to a number, and will also return false whenever compared with a string
  * `null` does actually compare correctly with numbers (it coerces to zero), but it returns false whenever compared with a string
 
-You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparision, they will also become `NaN` (unless they contain valid representations of numbers.
+You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparison, they will also become `NaN` (unless they contain valid representations of numbers.
 
 Likewise, you must not mix array and number values. Array keys are coerced to strings. You probably don't want to mix array and string values either, but at least the behavior is well-defined.
 
@@ -45,7 +45,7 @@ Internally, crossfilter will create an index in each dimension ordering all rows
 
 [dimension.group()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_group) states:
 
-> a grouping intersects the crossfilter's current filters, except for the associated dimension's filter. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
+> a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
 At first glance, this might seem like a weird special case, but this is usually what you want for drawing charts with crossfilter. Each chart will pull its data from a crossfilter group, and when a brush or selection event happens, it will filter the data through its dimension. But you usually do not want the chart to change itself when brushing - for example, you want a bar chart to grey out some bars to show they are not included, without hiding them or changing their height.
 

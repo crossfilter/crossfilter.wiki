@@ -43,19 +43,19 @@ Internally, crossfilter will create an index in each dimension ordering all rows
 
 ### A group does not observe its dimension's filters
 
-[dimension.group()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_group) also states:
+[dimension.group()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_group) states:
 
 > a grouping intersects the crossfilter's current filters, except for the associated dimension's filter. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
-At first glance, this might seem like a weird special case, but this is usually what you want for using crossfilter to draw charts. Each chart will pull its data from a crossfilter group, and when it's brushed or a selection is made, it will filter the data through its dimension. But you usually do not want the chart itself to change when brushing - you just want to e.g. grey out some elements to show they are not included, without changing their size.
+At first glance, this might seem like a weird special case, but this is usually what you want for drawing charts with crossfilter. Each chart will pull its data from a crossfilter group, and when a brush or selection event happens, it will filter the data through its dimension. But you usually do not want the chart to change itself when brushing - for example, you want a bar chart to grey out some bars to show they are not included, without hiding them or changing their height.
 
-A corollary of this rule is that you usually want a unique dimension for each chart, and you usually want the group for a chart to correspond to its dimension. This way, brushing or making a selection in any chart will reflect in all the other charts, but won't affect the selected cahrt.
+A consequence of this behavior is that you probably want a unique dimension for each chart, and you probably want the group for a chart to correspond to its dimension. This way, brushing or making a selection in any chart will reflect in all the other charts, but won't affect the chart where the selection was made.
 
-One exception is when multiple charts view and/or filter the same dimension, for example in dc.js [range/focus charts](http://dc-js.github.io/dc.js/docs/html/dc.coordinateGridMixin.html#rangeChart__anchor) where one chart focuses on the range selected in another chart. If the focus chart filtered the range chart, you'd see it droop outside of the filtered area. It also sometimes makes sense to link the brush between multiple charts.
+One exception is when multiple charts display and/or filter the same dimension, for example in dc.js [range/focus charts](http://dc-js.github.io/dc.js/docs/html/dc.coordinateGridMixin.html#rangeChart__anchor) where one chart zooms to the range selected in another chart. Although you typically want other charts to reflect this selection, if the range chart were affected by the focus chart, you'd see it droop to zero outside of the filtered area. This pattern can be extended to multiple charts all displaying or manipulating the same filter.
 
 It's useful to know that other functions do not follow the same pattern:
  * Since [crossfilter.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#crossfilter_groupAll) has no associated dimension, it observes all filters on all dimensions.
- * [dimension.top() and dimension.bottom()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_top) observe all filters, including the current dimension's filters.
+ * [dimension.top() and dimension.bottom()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_top) observe all filters, _including_ the current dimension's filters.
 
 ### `filterRange` does not include the top point
 

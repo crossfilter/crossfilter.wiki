@@ -1,8 +1,8 @@
 # Crossfilter Gotchas
 
-This wiki expands on some of the precise but very terse definitions in the [API Reference](API-Reference). The goal is to provide more context, explanation, and examples for those definitions.
+This wiki expands on some of the precise but terse definitions in the [API Reference](API-Reference). The goal is to provide more context, explanation, and examples for those definitions.
 
-If there are any contradictions between this page and the API Reference, the API Reference is probably correct! It has been studied and discussed for many years, whereas this wiki is a new effort to gather explanations given in user groups and Stack Overflow.
+If there are any contradictions between this page and the API Reference, the API Reference is probably correct. It has been studied and discussed for many years, whereas this wiki is a new effort to gather explanations given in user groups and Stack Overflow.
 
 ### Natural ordering of dimension and group values
 
@@ -21,6 +21,8 @@ You also must not mix string and number data, because when the strings are coerc
 Likewise, you must not mix array and number values. Array keys are coerced to strings. You probably don't want to mix array and string values either, but at least the behavior is well-defined.
 
 The defined behavior makes sense, but the gotcha is that crossfilter will not tell you if your data has problems. It would be extremely inefficient to check for bad values with every comparison. So instead, you will just see weird results that don't make sense. Or you'll even get a stack overflow! [Maximum call stack size exceeded](https://github.com/square/crossfilter/issues/27).
+
+Even one bad value can corrupt the entire index - for example, I spent hours debugging a situation where the keys looked like `abc.1`, `abc.2`, `abc.3`, ... `abc.59`. `3` was missing, `abc.19` mapped to `abc.5`, and the rest of the teens were missing. Bad sorting of mixed alphanumeric values? No, the root cause was that one other key was `undefined`.
 
 ### Consistent dimension and group value functions
 

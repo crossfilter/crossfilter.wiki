@@ -55,7 +55,7 @@ Constructs a new dimension using the specified *value* accessor function. **The 
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 
-:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#natural-ordering-of-dimension-and-group-values) for more details.
+:warning: See [Crossfilter Gotchas: Natural ordering of dimension and group values](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#natural-ordering-of-dimension-and-group-values) for details and examples.
 
 For example, to create a dimension by payment total:
 
@@ -128,7 +128,7 @@ Calling filterExact replaces the existing filter on this dimension, if any.
 
 Filters records such that this dimension's value is greater than or equal to *range[0]*, and less than *range[1]*, returning this dimension. 
 
-:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#filterrange-does-not-include-the-top-point) for more details.
+:warning: See [Crossfilter Gotchas: `filterRange` does not include the top point](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#filterrange-does-not-include-the-top-point) for details and examples.
 
 For example:
 
@@ -203,7 +203,7 @@ Removes this dimension (and its groups) from its crossfilter. This frees up spac
 
 Constructs a new grouping for the given dimension, according to the specified *groupValue* function, which takes a dimension value as input and returns the corresponding rounded value. The *groupValue* function is optional; if not specified, it defaults to the identity function. Like the value function, *groupValue* must return a naturally-ordered value; furthermore, this order must be consistent with the dimension's value function! 
 
-:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#consistent-dimension-and-group-value-functions) for more details.
+:warning: See [Crossfilter Gotchas: Consistent dimension and group value functions](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#consistent-dimension-and-group-value-functions) for details and examples.
 
 For example, to count payments by dollar amount:
 
@@ -215,7 +215,7 @@ By default, the group's reduce function will count the number of records per gro
 
 Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
 
-:warning: see [crossfilter gotchas](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#a-group-does-not-observe-its-dimensions-filters) for more details.
+:warning: See [Crossfilter Gotchas: A group does not observe its dimension's filters](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#a-group-does-not-observe-its-dimensions-filters) for details and examples.
 
 <a name="group_size" href="#wiki-group_size">#</a> group.<b>size</b>()
 

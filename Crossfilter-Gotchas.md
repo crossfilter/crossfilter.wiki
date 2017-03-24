@@ -54,8 +54,8 @@ A consequence of this behavior is that you probably want a unique dimension for 
 One exception is when multiple charts display and/or filter the same dimension, for example in dc.js [range/focus charts](http://dc-js.github.io/dc.js/docs/html/dc.coordinateGridMixin.html#rangeChart__anchor) where one chart zooms to the range selected in another chart. Although you typically want other charts to reflect this selection, if the range chart were affected by the focus chart, you'd see it droop to zero outside of the filtered area. This pattern can be extended to multiple charts all displaying or manipulating the same filter.
 
 It's useful to know that other functions do not follow the same pattern:
- * Since [crossfilter.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#crossfilter_groupAll) has no associated dimension, it observes all filters on all dimensions.
- * [dimension.top() and dimension.bottom()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_top) observe all filters, _including_ the current dimension's filters.
+ * Since [crossfilter.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#crossfilter_groupAll) has no associated dimension, it observes all filters on all dimensions. ([dimension.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_groupAll) does not observe filters on the current dimension.)
+ * [dimension.top() and dimension.bottom()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_top) observe all filters, _including_ the current dimension's filters. This makes these functions useful for displaying data tables.
 
 ### `filterRange` does not include the top point
 

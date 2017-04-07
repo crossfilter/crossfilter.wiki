@@ -347,6 +347,14 @@ Note: a grouping intersects the crossfilter's current filters, **except for the 
 
 Equivalent to [reduce](#wiki-group_reduce).
 
+<a name="groupAll_reduceCount" href="#wiki-groupAll_reduceCount">#</a> groupAll.<b>reduceCount</b>()
+
+Equivalent to [reduceCount](#wiki-group_reduceCount).
+
+<a name="groupAll_reduceSum" href="#wiki-groupAll_reduceSum">#</a> groupAll.<b>reduceSum</b>(<i>value</i>)
+
+Equivalent to [reduceSum](#wiki-group_reduceSum).
+
 <a name="groupAll_value" href="#wiki-groupAll_value">#</a> groupAll.<b>value</b>()
 
 Equivalent to [all()[0].value](#wiki-group_all).

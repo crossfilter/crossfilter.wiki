@@ -36,9 +36,9 @@ var dim = cf.dimension(function(d) {
         return 3;
 });
 ```
-But what happens if `d.x` does not match any of these conditions? If the control flow "falls off the end" JavaScript will return `undefined`, leading to all the badness described above. 
+But what happens if `d.x` does not match any of these conditions? If the control flow "falls off the end" a JavaScript function will return `undefined`, but the rows will still be included, leading to all the badness described above. 
 
-Make sure that your function always returns a value:
+Make sure that your value function always returns a value:
 ```js
 var dim = cf.dimension(function(d) {
     if(d.x === 'option1')

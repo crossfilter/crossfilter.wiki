@@ -24,6 +24,37 @@ The defined behavior makes sense, but the gotcha is that crossfilter will not te
 
 Even one bad value can corrupt the entire index - for example, I spent hours debugging a situation where the keys looked like `abc.1`, `abc.2`, `abc.3`, ... `abc.59`. `abc.3` was missing, `abc.19` mapped to `abc.5`, and the rest of `abc.1*` were missing. Bad sorting of mixed alphanumeric values? No, the root cause was that one other key was `undefined`.
 
+Another corollary is that every control flow path in the value function must return a value. A common mistake is to think that rows will be excluded if they do not match any of the conditions:
+
+```js
+var dim = cf.dimension(function(d) {
+    if(d.x === 'option1')
+        return 1;
+    else if(d.x === 'option2')
+        return 2;
+    else if(d.x === 'option3')
+        return 3;
+});
+```
+But what happens if `d.x` does not match any of these conditions? If the control flow "falls off the end" JavaScript will return `undefined`, leading to all the badness described above. 
+
+Make sure that your function always returns a value:
+```js
+var dim = cf.dimension(function(d) {
+    if(d.x === 'option1')
+        return 1;
+    else if(d.x === 'option2')
+        return 2;
+    else if(d.x === 'option3')
+        return 3;
+    return 0;
+});
+```
+If you need to exclude those values, you'll need to [use a fake group for that](https://github.com/dc-js/dc.js/wiki/FAQ#remove-particular-bins), since crossfilter dimensions & groups always account for all rows, except for what's filtered. Applying the fake group to the example above, you could remove the invalid `0` case with 
+```js
+group2 = remove_bins(group, 0);
+```
+
 ### Consistent dimension and group value functions
 
 The [API documentation for dimension.group()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_group) states:

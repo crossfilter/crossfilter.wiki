@@ -55,7 +55,7 @@ Constructs a new dimension using the specified *value* accessor function. **The 
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 
-This means that if your *value* accessor function branches, it **must always return a value**, as the default return value is `undefined`.
+This means that if your *value* accessor function branches, it **must always return a value** (as the default JavaScript return value is `undefined`).
 
 :warning: see [Crossfilter Gotchas: Natural ordering of dimension and group values](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#natural-ordering-of-dimension-and-group-values) for details.
 

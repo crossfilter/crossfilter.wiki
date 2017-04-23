@@ -41,7 +41,9 @@ Returns the number of records in the crossfilter, independent of any filters. Fo
 
 <a name="crossfilter_all" href="#wiki-crossfilter_all">#</a> crossfilter.<b>all</b>()
 
-Returns all of the raw records in the crossfilter, independent of any filters. Added in version 1.4.
+_New in 1.4_
+
+Returns all of the raw records in the crossfilter, independent of any filters.
 
 <a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 
@@ -49,12 +51,19 @@ A convenience function for grouping all records and reducing to a single value. 
 
 <a name="crossfilter_onChange" href="#wiki-crossfilter_onChange">#</a> crossfilter.<b>onChange</b>(<i>callbackFunction</i>)
 
+_New in 1.4_
+
 Calls `callbackFunction` when certain changes happen on the Crossfilter. Crossfilter will pass the event type to `callbackFunction` as one of the following strings:
 
  * dataAdded
  * dataRemoved
  * filtered
 
+<a name="crossfilter_isElementFiltered" href="#wiki-crossfilter_isElementFiltered">#</a> crossfilter.<b>isElementFiltered</b>(_i_, _[ignoreDimensions]_)
+
+_New in 1.4_
+
+Check if the data record at index `i` is excluded by the current filter set. Can optionally ignore filters that are defined on an array of dimension ids `[ignoreDimensions]`. The ids are retrieved using `dimension.id()`.
 
 ## Dimension
 
@@ -207,6 +216,12 @@ Applies the dimension accessor (the <i>value</i> from crossfilter.<b>dimension</
 <a name="dimension_dispose" href="#wiki-dimension_dispose">#</a> dimension.<b>dispose</b>()
 
 Removes this dimension (and its groups) from its crossfilter. This frees up space for other dimensions to be added to this crossfilter.
+
+<a name="dimension_id" href="#wiki-dimension_id">#</a> dimension.<b>id</b>()
+
+_New in 1.4_
+
+Returns the numeric id of the dimension. For use with `crossfilter.isElementFiltered`.
 
 ## Group (Map-Reduce)
 

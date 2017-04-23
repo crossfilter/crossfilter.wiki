@@ -183,6 +183,8 @@ paymentsByTotal.filterAll(); // selects all payments
 
 <a name="dimension_top" href="#wiki-dimension_top">#</a> dimension.<b>top</b>(_k_, _offset_)
 
+_New in 1.4: *offset*_
+
 Returns a new array containing the top *k* records, according to the natural order of this dimension. The returned array is sorted by descending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). Optionally, retrieve *k* records offset by *offset* (records *offset* - *offset + k - 1*). For example, to retrieve the top 4 payments by total:
 
 ```js
@@ -199,6 +201,8 @@ var allPayments = paymentsByTotal.top(Infinity);
 ```
 
 <a name="dimension_bottom" href="#wiki-dimension_bottom">#</a> dimension.<b>bottom</b>(_k_, _offset_)
+
+_New in 1.4: *offset*_
 
 Returns a new array containing the bottom *k* records, according to the natural order of this dimension. The returned array is sorted by ascending natural order. This method intersects the crossfilter's current filters, returning only records that satisfy every active filter (including this dimension's filter). Optionally, retrieve *k* records offset by *offset*. For example, to retrieve the bottom 4 payments by total:
 

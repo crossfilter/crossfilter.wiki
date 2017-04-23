@@ -215,6 +215,8 @@ bottomPayments[1]; // the second-smallest payment
 
 <a name="dimension_accessor" href="#wiki-dimension_accessor">#</a> dimension.<b>accessor</b>(<i>record</i>)
 
+_New in 1.4_
+
 Applies the dimension accessor (the <i>value</i> from crossfilter.<b>dimension</b>(<i>value</i>)) to <i>record</i> and returns the result.
 
 <a name="dimension_dispose" href="#wiki-dimension_dispose">#</a> dimension.<b>dispose</b>()

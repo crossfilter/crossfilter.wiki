@@ -47,6 +47,15 @@ Returns all of the raw records in the crossfilter, independent of any filters. A
 
 A convenience function for grouping all records and reducing to a single value. See [groupAll](#wiki-dimension_groupAll) for details.  Note: unlike a dimension's groupAll, this grouping observes all current filters.
 
+<a name="crossfilter_onChange" href="#wiki-crossfilter_onChange">#</a> crossfilter.<b>onChange</b>(<i>callbackFunction</i>)
+
+Calls `callbackFunction` when certain changes happen on the Crossfilter. Crossfilter will pass the event type to `callbackFunction` as one of the following strings:
+
+ * dataAdded
+ * dataRemoved
+ * filtered
+
+
 ## Dimension
 
 <a name="dimension" href="#wiki-dimension">#</a> crossfilter.<b>dimension</b>(<i>value</i> [, <i>isArray</i>])

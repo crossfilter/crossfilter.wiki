@@ -106,6 +106,7 @@ paymentsByProductID.filter("004");
 // Group by product and sum total quantity. Group keys are product IDs.
 var quantityGroupByProduct = paymentsByProductID.group().reduceSum(function(d) { return d.quantity; });
 
+// Retrieve top result (as usual, unaffected by filter on associated dimension)
 quantityGroupByProduct.top(1)
 // { key: "001", value: 13 }
 ```

@@ -45,6 +45,12 @@ _New in 1.4_
 
 Returns all of the raw records in the crossfilter, independent of any filters.
 
+<a name="crossfilter_allFiltered" href="#wiki-crossfilter_allFiltered">#</a> crossfilter.<b>allFiltered</b>()
+
+_New in 1.4_
+
+Returns all of the raw records in the crossfilter, with filters applied.
+
 <a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 
 A convenience function for grouping all records and reducing to a single value. See [groupAll](#wiki-dimension_groupAll) for details.  Note: unlike a dimension's groupAll, this grouping observes all current filters.

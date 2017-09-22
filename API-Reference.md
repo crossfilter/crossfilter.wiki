@@ -36,6 +36,7 @@ Adds the specified records to this crossfilter.
 Removes all records that match the current filters from this crossfilter.
 
 _New in 1.4.3_
+
 Takes an optional _predicate_ function that should takes a record and index as arguments and returns a boolean value. For example:
 
 ```javascript

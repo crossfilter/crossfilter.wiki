@@ -33,7 +33,10 @@ Adds the specified records to this crossfilter.
 
 <a name="crossfilter_remove" href="#wiki-crossfilter_remove">#</a> crossfilter.<b>remove</b>(<I>predicate</i>)
 
-Removes all records that match the current filters from this crossfilter. Takes an optional _predicate_ function that should takes a record and index as arguments and returns a boolean value. For example:
+Removes all records that match the current filters from this crossfilter.
+
+_New in 1.4.3_
+Takes an optional _predicate_ function that should takes a record and index as arguments and returns a boolean value. For example:
 
 ```javascript
 data.remove(function (d,i) {

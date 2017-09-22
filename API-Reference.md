@@ -31,9 +31,15 @@ var payments = crossfilter([
 
 Adds the specified records to this crossfilter.
 
-<a name="crossfilter_remove" href="#wiki-crossfilter_remove">#</a> crossfilter.<b>remove</b>()
+<a name="crossfilter_remove" href="#wiki-crossfilter_remove">#</a> crossfilter.<b>remove</b>(<I>predicate</i>)
 
-Removes all records that match the current filters from this crossfilter.
+Removes all records that match the current filters from this crossfilter. Takes an optional _predicate_ function that should takes a record and index as arguments and returns a boolean value. For example:
+
+```javascript
+data.remove(function (d,i) {
+  return d.foo === 0;
+});
+```
 
 <a name="crossfilter_size" href="#wiki-crossfilter_size">#</a> crossfilter.<b>size</b>()
 

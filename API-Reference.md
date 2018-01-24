@@ -138,7 +138,11 @@ paymentsByProductID.top(Infinity).length === 25
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 
-Filters records such that this dimension's value matches *value*, and returns this dimension. The specified *value* may be null, in which case this method is equivalent to [filterAll](#wiki-dimension_filterAll); or, *value* may be an array, in which case this method is equivalent to [filterRange](#wiki-dimension_filterRange); or, *value* may be a function, in which case this method is equivalent to [filterFunction](#wiki-dimension_filterFunction); otherwise, this method is equivalent to [filterExact](#wiki-dimension_filterExact). 
+Filters records such that this dimension's value matches *value*, and returns this dimension.
+
+:warning: see [Crossfilter Gotchas: dimension filters don't return the current values](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#dimension-filters-dont-return-the-current-values) for details.
+
+The specified *value* may be null, in which case this method is equivalent to [filterAll](#wiki-dimension_filterAll); or, *value* may be an array, in which case this method is equivalent to [filterRange](#wiki-dimension_filterRange); or, *value* may be a function, in which case this method is equivalent to [filterFunction](#wiki-dimension_filterFunction); otherwise, this method is equivalent to [filterExact](#wiki-dimension_filterExact). 
 
 For example:
 
@@ -150,9 +154,6 @@ paymentsByTotal.filter(null); // selects all payments
 ```
 
 Calling filter replaces the existing filter for this dimension, if any.
-
-:warning: see [Crossfilter Gotchas: dimension filters don't return the current values](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#dimension-filters-dont-return-the-current-values) for details.
-
 
 <a name="dimension_filterExact" href="#wiki-dimension_filterExact">#</a> dimension.<b>filterExact</b>(<i>value</i>)
 

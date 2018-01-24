@@ -95,3 +95,7 @@ It's useful to know that other functions do not follow the same pattern:
 > Filters records such that this dimension's value is greater than or equal to *range[0]*, and less than *range[1]*
 
 When brushing with a mouselike interface, you probably expect the top of the brush to be inclusive, `range[0] <= x <= range[1]`, but instead it's `range[0] <= x < range[1]`. For example [dc-js/dc.js#568](https://github.com/dc-js/dc.js/issues/568) and [dc-js/dc.js#1066](https://github.com/dc-js/dc.js/issues/1066) complain about this. Crossfilter probably chose the definition that is nicest from a math and computer science perspective - it has good properties like `[1,2)` not overlapping with `[2,3)`. If you're using d3, adding a small percentage to the right/top domains of your scales is a good workaround.
+
+### Dimension filters don't return the current values
+
+Unlike JavaScript's `array.filter()` function, a dimension's `filter` functions (`.filter()`, `.filterExact()`, `.filterRange()`, `.filterFunction()`, and `.filterAll()`) do not return the matching records. Instead, they modify the current state of the crossfilter imperatively, and return the dimension for function chaining.

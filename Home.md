@@ -6,7 +6,7 @@ Since most interactions only involve a single dimension, and then only small adj
 
 * [Introduction](http://crossfilter.github.io/crossfilter/)
 * [API Reference](/crossfilter/crossfilter/wiki/API-Reference)
-* [Gotchas and examples](/crossfilter/crossfilter/wiki/gotchas)
+* [Gotchas and examples](/crossfilter/crossfilter/wiki/Crossfilter-Gotchas)
 * [Release Notes](/crossfilter/crossfilter/releases)
 * [Support on Stack Overflow](http://stackoverflow.com/questions/tagged/crossfilter)
 * [Crossfilter users group](https://groups.google.com/forum/#!forum/crossfilter)

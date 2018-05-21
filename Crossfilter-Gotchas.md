@@ -99,3 +99,13 @@ When brushing with a mouselike interface, you probably expect the top of the bru
 ### Dimension filters don't return the current values
 
 Unlike JavaScript's `array.filter()` function, a dimension's `filter` functions (`.filter()`, `.filterExact()`, `.filterRange()`, `.filterFunction()`, and `.filterAll()`) do not return the matching records. Instead, they modify the current state of the crossfilter imperatively, and return the dimension for function chaining.
+
+### group.all() returns a direct reference to the internal group array
+
+Do not modify the returned array from group.all() - specifically, do not apply .sort() to it directly. This re-orders the internal group array and filters will start giving incorrect results.
+
+Instead either:
+
+ * use group.top() etc which return a (copied) sorted version of the group
+ * apply .filter() to the result (eg: group.all().filter().sort()) which creates a new array before sorting
+ * use the .slice() method with no arguments to create a new copy before sorting, eg group.all().slice().sort()

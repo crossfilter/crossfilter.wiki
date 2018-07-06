@@ -75,6 +75,14 @@ Calls `callbackFunction` when certain changes happen on the Crossfilter. Crossfi
  * dataRemoved
  * filtered
 
+The return value of `onChange` is a function which when invoked will remove the event listener.
+
+```javascript
+const disposeHandler = data.onChange(eventType => console.log('data changed:', eventType));
+// ... then when done with the listener
+disposeHandler();
+```
+
 <a name="crossfilter_isElementFiltered" href="#wiki-crossfilter_isElementFiltered">#</a> crossfilter.<b>isElementFiltered</b>(_i_, _[ignoreDimensions]_)
 
 _New in 1.4_

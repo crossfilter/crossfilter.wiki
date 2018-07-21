@@ -16,6 +16,19 @@ In particular, this means that your dimension and group value functions must nev
  * `undefined` will coerce to `NaN` if it is compared to a number, and will also return false whenever compared with a string
  * `null` does actually compare correctly with numbers (it coerces to zero), but it returns false whenever compared with a string
 
+This frequently comes up when defining a dimension key function which accesses a field of the row, but the field is not always there:
+
+```js
+var cf = crossfilter([{a: 1, b: 2}, {b: 1, c: 3}, {a: 0, b: 2, c: 4}]);
+var dimA = cf.dimension(function(d) { return d.a; }); // will return undefined for row 2
+```
+
+Make sure it has a default value!
+
+```js
+var dimA = cf.dimension(function(d) { return d.a || 0; });
+```
+
 You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparison, they will also become `NaN` (unless they contain valid representations of numbers.
 
 Likewise, you must not mix array and number values. Array keys are coerced to strings. You probably don't want to mix array and string values either, but at least the behavior is well-defined.

@@ -87,7 +87,7 @@ disposeHandler();
 
 _New in 1.4_
 
-Check if the data record at index `i` is excluded by the current filter set. Can optionally ignore filters that are defined on an array of dimension ids `[ignoreDimensions]`. The ids are retrieved using `dimension.id()`.
+Check if the data record at index `i` is included by the current filter set. Can optionally ignore filters that are defined on an array of dimension ids `[ignoreDimensions]`. The ids are retrieved using `dimension.id()`.
 
 ## Dimension
 

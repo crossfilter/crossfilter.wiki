@@ -137,7 +137,7 @@ quantityGroupByProduct.top(1)
 // { key: "001", value: 13 }
 ```
 
-It is extremely important to note that due to the many-to-one relationships created when using array accessors, all methods pertaining to that dimension will return and utilize individual records multiple times.
+It is important to note that due to the many-to-one relationships created when using array accessors, all methods pertaining to that dimension will return and utilize individual records multiple times.
 
 Example: 
 
@@ -145,6 +145,8 @@ Example:
 paymentsByTotal.top(Infinity).length === 12
 paymentsByProductID.top(Infinity).length === 25
 ```
+
+This means that the total over all tags in the dimension will usually add up to more than the number of rows in the source data. Don't use one of these dimensions for any chart (like a pie chart) which implicitly adds up to 100%!
 
 <a name="dimension_filter" href="#wiki-dimension_filter">#</a> dimension.<b>filter</b>(<i>value</i>)
 

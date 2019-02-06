@@ -101,6 +101,17 @@ It's useful to know that other functions do not follow the same pattern:
  * Since [crossfilter.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#crossfilter_groupAll) has no associated dimension, it observes all filters on all dimensions. ([dimension.groupAll()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_groupAll) does not observe filters on the current dimension.)
  * [dimension.top() and dimension.bottom()](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_top) observe all filters, _including_ the current dimension's filters. This makes these functions useful for displaying data tables.
 
+### Bins of value zero are still displayed / group bins still exist after filtering
+
+Whether dimension filters are applied before adding data or after, any groups will have the bins (key/value pairs) for any values which are zero because of the filters. This is to say, if a key is produced by any rows when passed through the dimension key and group key functions, `group.all()` will produce a key/value pair for it, even if the value is zero.
+
+The results can be surprising if the chart naively draws all key/value pairs, as for example dc.js charts do. For example, space will be reserved for a bar in a bar or row chart, but nothing will be drawn in that spot because the value is zero.
+
+The result is the same whether data is added or filters are applied first. For consistency, when data is added to a crossfilter, it is first added, creating any bins and running the `reduceAdd` functions for all rows and their corresponding bin. Afterward, `reduceRemove` is called for any rows which do not match one of the filters.
+
+If you want zero values not to be displayed, one way to achieve this is to create [a fake group which removes those bins](https://github.com/dc-js/dc.js/wiki/FAQ#remove-empty-bins). This wraps the group in another object which supports `group.all()` and filters the data as it is requested. The effect is that bins will be removed and added as their values become zero or non-zero.
+
+
 ### `filterRange` does not include the top point
 
 [`dimension.filterRange`](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_filterRange) does something you might not expect from a UI perspective:

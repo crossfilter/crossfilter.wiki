@@ -117,7 +117,7 @@ Dimensions are bound to the crossfilter once created. Creating more than 8 dimen
 
 As of version 1.4, dimensions support arrays for keys, to support scenarios where a row is associated with multiple keys. Supply `true` for the optional `isArray` parameter of the dimension constructor to enable this feature. 
 
-The value returned by the dimension's accessor must be an array of values that can be ordered naturally (as ordinary dimension keys are). Each item in the array is treated as its own accessor value. This causes the row to be indexed by each of the keys.  A standard use case is tagging records with attributes and grouping/reducing on the tags. 
+The value returned by the dimension's accessor must be an array of values that can be ordered naturally (as ordinary dimension keys are). Each item in the array is treated as its own accessor value. This causes the row to be indexed by each of the keys.  A standard use case is putting multiple tags on records, binning by tag, and reducing the records that have each tag. 
 
 Note that if the array is empty for a row, that row will not contribute to *any* group on that dimension. [Even `filterFunction(d => true)` will not see these rows.](https://github.com/crossfilter/crossfilter/pull/129) You'd have to create a different dimension indexed on the length of the array to detect this case.
 

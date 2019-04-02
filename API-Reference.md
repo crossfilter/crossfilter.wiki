@@ -115,13 +115,13 @@ Dimensions are bound to the crossfilter once created. Creating more than 8 dimen
 
 <a name="dimension_with_arrays" href="#wiki-dimension_with_arrays">#</a> <b>Dimensions with Arrays, or "tag dimensions"</b>
 
-Dimensions now support arrays for keys, to support scenarios where a row is associated with multiple keys. Supply `true` for the optional `isArray` parameter of the dimension constructor to enable this feature. 
+As of version 1.4, dimensions support arrays for keys, to support scenarios where a row is associated with multiple keys. Supply `true` for the optional `isArray` parameter of the dimension constructor to enable this feature. 
 
 The value returned by the dimension's accessor must be an array of values that can be ordered naturally (as ordinary dimension keys are). Each item in the array is treated as its own accessor value. This causes the row to be indexed by each of the keys.  A standard use case is tagging records with attributes and grouping/reducing on the tags. 
 
-In the example below, a dimension of `productIDs` is created for each product purchased in each record.
+Note that if the array is empty for a row, that row will not contribute to *any* group on that dimension. [Even `filterFunction(d => true)` will not see these rows.](https://github.com/crossfilter/crossfilter/pull/129) You'd have to create a different dimension indexed on the length of the array to detect this case.
 
-Example: 
+For example, this code creates a dimension of `productIDs` which indexes each payment record by all the products purchased in that payment.
 
 ```js
 var paymentsByProductID = payments.dimension(function(d) { return d.productIDs; }, true);

@@ -143,3 +143,18 @@ For efficiency, group values are incrementally updated in place with the add and
 Small integers are commutative and associative with respect to addition on the CPU, so another possibility is to map the original values to integers (eg. represent cents instead of euros/dollars). Very large integers are not immune to the limited precision of the CPU though. The [largest safe integer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER) is a constraint not just for individual values but for the aggregations and any interim aggregations. 
 
 Yet another approach is to make a new crossfilter object every once in a while, eg. during user inactivity.
+
+### Reduced efficiency of `filterFunction`
+
+The `filterFunction` is an appealing [option](https://github.com/crossfilter/crossfilter/wiki/API-Reference#dimension_filterFunction) when the selection is not a specific value or range. But unlike these, `filterFunction` is slower for two reasons, compounding the effect of each other: 
+
+1. it evaluates the function, which is, unlike with the dimension value, isn't precomputed, indexed, sorted etc.
+2. it performs a full table scan doing so, whereas an exact or range filter just loops through those rows where the selection status changed from selected to not selected or the other way around - it knows the indices due to having a mapping between sorted values and original data array indices
+
+### Reducer functions
+
+Associative, commutative functions with an inverse, eg. sum, product or count are easy enough. For averages, the sum and the count both need to be aggregated, and the final group values divided. Generally, for things like average, variance or standard deviation, an [online algorithm](https://en.wikipedia.org/wiki/Online_algorithm) is needed, such as [this sd algo](https://www.johndcook.com/blog/standard_deviation/). Online algorithms will probably involve multiple aggregate properties per group, on whose basis the final aggregate can be calculated. Numerical stability with respect to the expected dataset(s) is a significant consideration, especially due to the likelihood of the same samples going in and out of grouping buckets repeatedly.
+
+For something seemingly as simple as min or max, used for example for axis scale domains of trellised plots, some specific data structure may be needed for efficiency - in the case of min/max, the [priority queue](https://en.wikipedia.org/wiki/Priority_queue) eg. implemented as a [heap](https://en.wikipedia.org/wiki/Heap_(data_structure)).
+
+The [crossfilter/reductio](https://github.com/crossfilter/reductio) repository is a great place to find solutions for common needs.

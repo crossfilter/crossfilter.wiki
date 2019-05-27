@@ -135,3 +135,11 @@ Instead either:
  * use group.top() etc which return a (copied) sorted version of the group
  * apply .filter() to the result (eg: group.all().filter().sort()) which creates a new array before sorting
  * use the .slice() method with no arguments to create a new copy before sorting, eg group.all().slice().sort()
+
+### Group values may creep during filtering, usually due to limited floating point precision
+
+For efficiency, group values are incrementally updated in place with the add and remove reducers. Brushing will result in the removal and re-addition of some of the same values. Certain operations, eg. addition in math are commutative and associative, but on a physical computer, they are generally not. Subtracting and adding floating point numbers in various orders as done when crossfiltering will not yield identical results; depending on the magnitude of the numbers, some difference may arise. This difference can cause trouble, even if small, eg. 10E-100, if the user code expects an exact zero (eg. to not render a group if none of its elements are currently selected) so with floating point numbers, the check should be for an absolute value of greater than some epsilon. The differences can be greater if the order of magnitude of the FP numbers varies wildly. 
+
+Small integers are commutative and associative with respect to addition on the CPU, so another possibility is to map the original values to integers (eg. represent cents instead of euros/dollars). Very large integers are not immune to the limited precision of the CPU though. The [largest safe integer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER) is a constraint not just for individual values but for the aggregations and any interim aggregations. 
+
+Yet another approach is to make a new crossfilter object every once in a while, eg. during user inactivity.

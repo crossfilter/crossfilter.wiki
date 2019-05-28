@@ -280,7 +280,7 @@ var paymentGroupsByTotal = paymentsByTotal.group(function(total) { return Math.f
 
 By default, the group's reduce function will count the number of records per group. In addition, the groups will be ordered by count.
 
-Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. Thus, group methods consider only records that satisfy every filter except this dimension's filter. So, if the crossfilter of payments is filtered by type and total, then group by total only observes the filter by type.
+Note: a grouping intersects the crossfilter's current filters, **except for the associated dimension's filter**. For a record to be included in a group, it must satisfy the filter of the other dimensions, but it does not need to satisfy the filter of the dimension the group is associated with (ie. the group is oblivious to the filter on its own dimension). So, if the crossfilter of payments is filtered by type, currency and total, then the group by currency will only adhere to the filters on type and total.
 
 :warning: see [Crossfilter Gotchas: A group does not observe its dimension's filters](https://github.com/crossfilter/crossfilter/wiki/Crossfilter-Gotchas#a-group-does-not-observe-its-dimensions-filters) for details.
 

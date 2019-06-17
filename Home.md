@@ -25,12 +25,12 @@ This is a community-maintained fork of [square/crossfilter](https://github.com/s
 
 In order to use the Typescript definition in crossfilter add the following import statement to your typescript project code:
 
-`import * as crossfilter from 'crossfilter';`
+`import crossfilter from 'crossfilter2';`
 
 Then to use crossfilter pass the data array to crossfilter inside your typescript file.
 
 ```javascript
-import * as crossfilter from 'crossfilter';
+import crossfilter from 'crossfilter2';
 
 class Payments {
     var payments = crossfilter([

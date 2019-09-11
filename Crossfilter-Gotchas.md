@@ -29,7 +29,7 @@ Make sure it has a default value!
 var dimA = cf.dimension(function(d) { return d.a || 0; });
 ```
 
-You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparison, they will also become `NaN` (unless they contain valid representations of numbers.
+You also must not mix string and number data, because when the strings are coerced to numbers in order to perform comparison, they will also become `NaN` (unless they contain valid representations of numbers).
 
 Likewise, you must not mix array and number values. Array keys are coerced to strings. You probably don't want to mix array and string values either, but at least the behavior is well-defined.
 

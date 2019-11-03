@@ -95,7 +95,9 @@ Check if the data record at index `i` is included by the current filter set. Can
 
 Constructs a new dimension using the specified *value* accessor function. **The function must return naturally-ordered values**, *i.e.*, values that behave correctly with respect to JavaScript's `<`, `<=`, `>=` and `>` operators. This typically means primitives: booleans, numbers or strings; however, you can override [object.valueOf](https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Object/ValueOf) to provide a comparable value from a given object, such as a Date.
 
-Arrays (or "tag dimensions") are also supported via passing `true` as the optional `isArray` parameter (for more information see [Dimensions with Arrays](#wiki-dimension_with_arrays)). 
+The `value` can also be a string expression describing the path to the value - see [#56](https://github.com/crossfilter/crossfilter/pull/56) for details.
+
+Arrays (or "tag dimensions") are supported by passing `true` as the optional `isArray` parameter (for more information see [Dimensions with Arrays](#wiki-dimension_with_arrays)). 
 
 In particular, note that incomparable values such as `NaN` and `undefined` are not supported. In addition, care should be taken when mixing types, e.g., strings and numbers. If strings and numbers are mixed, the strings will be coerced to numbers, and hence the strings *must* all be coercible to number, otherwise unsupported `NaN` values will result.
 

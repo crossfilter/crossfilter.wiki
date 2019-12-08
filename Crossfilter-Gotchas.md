@@ -35,9 +35,9 @@ Likewise, you must not mix array and number values. Array keys are coerced to st
 
 The defined behavior makes sense, but the gotcha is that crossfilter will not tell you if your data has problems. It would be extremely inefficient to check for bad values with every comparison. So instead, you will just see weird results that don't make sense. Or you'll even get a stack overflow! [Maximum call stack size exceeded](https://github.com/square/crossfilter/issues/27).
 
-Even one bad value can corrupt the entire index - for example, I spent hours debugging a situation where the keys looked like `abc.1`, `abc.2`, `abc.3`, ... `abc.59`. `abc.3` was missing, `abc.19` mapped to `abc.5`, and the rest of `abc.1*` were missing. Bad sorting of mixed alphanumeric values? No, the root cause was that one other key was `undefined`.
+If the key function returns `undefined` for a single row, say due to a missing field, this can corrupt the entire index.
 
-Another corollary is that every control flow path in the value function must return a value. A common mistake is to think that rows will be excluded if they do not match any of the conditions:
+Every path in the value function must return a value. A common mistake is to think that rows will be excluded if they do not match any of the conditions:
 
 ```js
 var dim = cf.dimension(function(d) {

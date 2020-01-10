@@ -220,9 +220,13 @@ paymentsByTotal.filterAll(); // selects all payments
 
 <a name="dimension_currentFilter" href="#wiki-dimension_currentFilter">#</a> dimension.<b>currentFilter</b>()
 
+_New in 1.4.5_
+
 Returns the current filter on this dimension. This will be an individual value if [filterExact](#dimension_filterExact) was called, an array of two values if [filterRange](#dimension_filterRange) was called, a function if [filterFunction](#dimension_filterFunction) was called, or `undefined` if no filter was set.
 
 <a name="dimension_hasCurrentFilter" href="#wiki-dimension_hasCurrentFilter">#</a> dimension.<b>hasCurrentFilter</b>()
+
+_New in 1.4.5_
 
 Returns truthy if a filter has been set, or falsy if a filter has not been set on this dimension.
 

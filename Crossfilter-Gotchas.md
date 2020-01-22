@@ -16,6 +16,8 @@ In particular, this means that your dimension and group value functions must nev
  * `undefined` will coerce to `NaN` if it is compared to a number, and will also return false whenever compared with a string
  * `null` does actually compare correctly with numbers (it coerces to zero), but it returns false whenever compared with a string
 
+If any values are not comparable, the sorting will break, causing strange results or even crashes like `Maximum call stack exceeded.`
+
 This frequently comes up when defining a dimension key function which accesses a field of the row, but the field is not always there:
 
 ```js

@@ -55,11 +55,11 @@ _New in 1.4_
 
 Returns all of the raw records in the crossfilter, independent of any filters.
 
-<a name="crossfilter_allFiltered" href="#wiki-crossfilter_allFiltered">#</a> crossfilter.<b>allFiltered</b>()
+<a name="crossfilter_allFiltered" href="#wiki-crossfilter_allFiltered">#</a> crossfilter.<b>allFiltered</b>(_[ignoreDimensions]_)
 
 _New in 1.4_
 
-Returns all of the raw records in the crossfilter, with filters applied.
+Returns all of the raw records in the crossfilter, with filters applied. Can optionally ignore filters that are defined on an array of dimensions `[ignoreDimensions]`, just as [isElementFiltered](#wiki-crossfilter_isElementFiltered).
 
 <a name="crossfilter_groupAll" href="#wiki-crossfilter_groupAll">#</a> crossfilter.<b>groupAll</b>()
 
@@ -87,7 +87,7 @@ disposeHandler();
 
 _New in 1.4_
 
-Check if the data record at index `i` is included by the current filter set. Can optionally ignore filters that are defined on an array of dimension ids `[ignoreDimensions]`. The ids are retrieved using `dimension.id()`.
+Check if the data record at index `i` is included by the current filter set. Can optionally ignore filters that are defined on an array of dimensions `[ignoreDimensions]`, just as [allFiltered](#wiki-crossfilter_allFiltered).
 
 ## Dimension
 
@@ -276,7 +276,7 @@ Removes this dimension (and its groups) from its crossfilter. This frees up spac
 
 _New in 1.4_
 
-Returns the numeric id of the dimension. For use with `crossfilter.isElementFiltered`.
+Returns the numeric id of the dimension. Used for [crossfilter.isElementFiltered](#wiki-crossfilter_isElementFiltered) & [crossfilter.allFiltered](#wiki-crossfilter_allFiltered)*ignoreDimensions* option.
 
 ## Group (Map-Reduce)
 

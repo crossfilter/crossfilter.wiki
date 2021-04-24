@@ -276,7 +276,7 @@ Removes this dimension (and its groups) from its crossfilter. This frees up spac
 
 _New in 1.4_
 
-Returns the numeric id of the dimension. Used for [crossfilter.isElementFiltered](#wiki-crossfilter_isElementFiltered) & [crossfilter.allFiltered](#wiki-crossfilter_allFiltered)*ignoreDimensions* option.
+Returns the numeric id of the dimension. Used in [crossfilter.isElementFiltered](#wiki-crossfilter_isElementFiltered) and [crossfilter.allFiltered](#wiki-crossfilter_allFiltered) to implement the *ignoreDimensions* option.
 
 ## Group (Map-Reduce)
 
